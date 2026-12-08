@@ -21,6 +21,10 @@
   /* hero */
   --hero:linear-gradient(160deg,#E9E5FF 0%,#DCE6FF 55%,#FFF1DA 100%);
   --star:rgba(124,108,224,.35);
+  /* chòm sao Lyra ở hero */
+  --cst-line:rgba(62,72,180,.75); --cst-glow:rgba(124,108,224,.28); --cst-core:#3A3FB8;
+  --cst-halo:rgba(98,110,240,.55); --cst-spark:rgba(255,201,77,.9); --cst-label:#4A3CB3;
+  --cst-far:rgba(74,60,179,.32); --cst-far-text:rgba(74,60,179,.45); --cst-neb:rgba(143,178,255,.35);
   /* lớp phủ: chú thích ảnh, thông báo */
   --overlay:rgba(14,16,51,.72); --toast-bg:#171A45; --on-overlay:#FFFFFF;
   --drop:rgba(0,0,0,.12); --drop-soft:rgba(0,0,0,.1); --toast-shadow:rgba(0,0,0,.25);
@@ -36,5 +40,8 @@
   --gold:#FFC94D; --gold-d:#B97E0C; --gold-s:rgba(255,201,77,.14); --gold-t:#FFD983;
   --hero:radial-gradient(800px 420px at 85% 10%,rgba(190,140,255,.22),transparent 65%),radial-gradient(600px 400px at 10% 90%,rgba(80,120,255,.18),transparent 70%),#111441;
   --star:rgba(255,255,255,.8);
+  --cst-line:rgba(220,235,255,.85); --cst-glow:rgba(120,190,255,.35); --cst-core:#FFFFFF;
+  --cst-halo:rgba(120,200,255,.6); --cst-spark:rgba(200,235,255,.95); --cst-label:#E4ECFF;
+  --cst-far:rgba(190,205,255,.2); --cst-far-text:rgba(190,205,255,.32); --cst-neb:rgba(60,110,230,.3);
 }
 /* #endregion */

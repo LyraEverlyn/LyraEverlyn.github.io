@@ -216,10 +216,59 @@
           <a class="btn btn-lav" href="#achievements"><span class="ic"><i class="fa-solid fa-trophy" aria-hidden="true"></i></span>Achievements</a>
         </div>
       </div>
-      <figure class="art card protect">
-        <canvas data-protected data-src="/assets/img/protected/hero.bin" width="1100" height="653" role="img" aria-label="Lyra Everlyn in a flower meadow under the Lyra constellation"></canvas>
-        <figcaption><i class="fa-solid fa-star" aria-hidden="true"></i>Under the Lyra constellation</figcaption>
-      </figure>
+      <div class="sky-stage">
+        <!-- #region [Constellation] Chòm sao Lyra vẽ theo vị trí sao thật; bầu trời mùa hè mờ phía sau -->
+        <div class="sky" aria-hidden="true">
+          <svg class="sky-svg" viewBox="0 0 520 620" focusable="false">
+            <defs>
+              <radialGradient id="cst-halo"><stop offset="0" class="h0"/><stop offset=".35" class="h1"/><stop offset="1" class="h2"/></radialGradient>
+              <radialGradient id="cst-neb" cx=".5" cy=".5" r=".5"><stop offset="0" class="n0"/><stop offset="1" class="n1"/></radialGradient>
+            </defs>
+            <ellipse class="neb" cx="130" cy="290" rx="260" ry="330" fill="url(#cst-neb)"/>
+            <!-- Tam giác mùa hè, Thiên Nga, Thiên Ưng: lớp mờ phía sau -->
+            <g class="sky-far">
+              <path class="tri" d="M290.0 84.0L-37.5 50.2 M-37.5 50.2L169.1 575.4 M169.1 575.4L290.0 84.0"/>
+              <path class="ln" d="M-37.5 50.2L17.0 119.7 M17.0 119.7L96.5 182.6 M96.5 182.6L186.4 263.8 M107.0 44.5L17.0 119.7 M17.0 119.7L-55.2 212.7 M-55.2 212.7L-155.2 272.6 M107.0 44.5L125.1 -49.1 M125.1 -49.1L106.6 -69.4 M314.4 441.7L181.6 539.2 M328.3 417.2L314.4 441.7 M181.6 539.2L169.1 575.4 M169.1 575.4L157.4 627.3 M157.4 627.3L104.2 809.2 M169.1 575.4L287.6 652.4 M287.6 652.4L409.5 798.2"/>
+              <circle cx="-37.5" cy="50.2" r="2.2"/>
+              <circle cx="17.0" cy="119.7" r="1.7"/>
+              <circle cx="186.4" cy="263.8" r="1.2"/>
+              <circle cx="107.0" cy="44.5" r="1.3"/>
+              <circle cx="-55.2" cy="212.7" r="1.5"/>
+              <circle cx="96.5" cy="182.6" r="1.0"/>
+              <circle cx="-155.2" cy="272.6" r="1.1"/>
+              <circle cx="125.1" cy="-49.1" r="1.0"/>
+              <circle cx="106.6" cy="-69.4" r="1.0"/>
+              <circle cx="169.1" cy="575.4" r="2.4"/>
+              <circle cx="181.6" cy="539.2" r="1.4"/>
+              <circle cx="157.4" cy="627.3" r="1.0"/>
+              <circle cx="314.4" cy="441.7" r="1.2"/>
+              <circle cx="287.6" cy="652.4" r="1.0"/>
+              <circle cx="104.2" cy="809.2" r="1.1"/>
+              <circle cx="409.5" cy="798.2" r="1.0"/>
+              <circle cx="328.3" cy="417.2" r="1.0"/>
+              <text x="-45.5" y="38.2">Deneb</text>
+              <text x="179.1" y="579.4">Altair</text>
+              <text class="cn" x="-53.0" y="167.7">Cygnus</text>
+              <text class="cn" x="181.1" y="599.4">Aquila</text>
+            </g>
+            <!-- Chòm sao Lyra: nổi bật nhất -->
+            <g class="lyra">
+              <path class="glow" d="M290.0 84.0L188.1 61.6 M188.1 61.6L224.4 184.6 M290.0 84.0L224.4 184.6 M224.4 184.6L123.4 263.7 M123.4 263.7L145.5 532.2 M145.5 532.2L243.7 456.7 M243.7 456.7L224.4 184.6"/>
+              <path class="ln" pathLength="1" d="M290.0 84.0L188.1 61.6 M188.1 61.6L224.4 184.6 M290.0 84.0L224.4 184.6 M224.4 184.6L123.4 263.7 M123.4 263.7L145.5 532.2 M145.5 532.2L243.7 456.7 M243.7 456.7L224.4 184.6"/>
+              <g class="st vega" transform="translate(290.0 84.0)"><g style="--d:0.0s"><circle class="halo" r="34" fill="url(#cst-halo)"/><path class="spark" d="M0-30L2.2-2.2 30 0 2.2 2.2 0 30-2.2 2.2-30 0-2.2-2.2Z"/><circle class="core" r="4.4"/></g></g>
+              <g class="st" transform="translate(188.1 61.6)"><g style="--d:0.6s"><circle class="halo" r="18" fill="url(#cst-halo)"/><circle class="core" r="2.8"/></g></g>
+              <g class="st" transform="translate(224.4 184.6)"><g style="--d:1.2s"><circle class="halo" r="18" fill="url(#cst-halo)"/><circle class="core" r="2.8"/></g></g>
+              <g class="st" transform="translate(123.4 263.7)"><g style="--d:1.8s"><circle class="halo" r="18" fill="url(#cst-halo)"/><circle class="core" r="2.8"/></g></g>
+              <g class="st" transform="translate(145.5 532.2)"><g style="--d:2.4s"><circle class="halo" r="18" fill="url(#cst-halo)"/><circle class="core" r="2.8"/></g></g>
+              <g class="st" transform="translate(243.7 456.7)"><g style="--d:3.0s"><circle class="halo" r="18" fill="url(#cst-halo)"/><circle class="core" r="2.8"/></g></g>
+              <text class="vg" x="312.0" y="68.0">Vega</text>
+              <text class="nm" x="338.0" y="146.0">LYRA</text>
+              <text class="nm-s" x="341.0" y="170.0">The Lyre</text>
+            </g>
+          </svg>
+        </div>
+        <!-- #endregion -->
+      </div>
     </div>
   </section>
   <!-- #endregion -->

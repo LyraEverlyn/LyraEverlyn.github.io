@@ -1,15 +1,44 @@
 /**
  * <summary>
- * [Hero] Phần mở đầu của index.html: sao nhấp nháy, avatar có khung, tên, ảnh bìa.
+ * [Hero] Phần mở đầu của index.html: cao đủ màn hình trừ nav, chòm sao Lyra nổi bật
+ * trên nền Tam giác mùa hè mờ, sao nhấp nháy, avatar có khung, tên.
  * </summary>
  */
 
 /* #region [Stars] */
-.hero{background:var(--hero);position:relative;overflow:hidden}
+.hero{background:var(--hero);position:relative;overflow:hidden;min-height:calc(100vh - 65px);min-height:calc(100svh - 65px);display:flex;align-items:center}
 .stars{position:absolute;inset:0;pointer-events:none}
 .stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--star);animation:tw 3.2s ease-in-out infinite}
 @keyframes tw{50%{opacity:.15}}
 @media (prefers-reduced-motion:reduce){.stars i{animation:none}}
+/* #endregion */
+
+/* #region [Constellation] Chòm sao Lyra (nổi bật) và Thiên Nga, Thiên Ưng, Tam giác mùa hè (mờ) */
+.sky-stage{position:relative;aspect-ratio:520/620;width:min(100%,calc((100svh - 150px)*520/620));justify-self:center}
+.sky{position:absolute;inset:0;pointer-events:none}
+.sky-svg{width:100%;height:100%;overflow:visible;font-family:inherit}
+.neb{opacity:.9}
+.n0{stop-color:var(--cst-neb)} .n1{stop-color:var(--cst-neb);stop-opacity:0}
+.h0{stop-color:var(--cst-core)} .h1{stop-color:var(--cst-halo)} .h2{stop-color:var(--cst-halo);stop-opacity:0}
+.sky-far{fill:var(--cst-far);stroke:var(--cst-far)}
+.sky-far .ln{fill:none;stroke-width:1}
+.sky-far .tri{fill:none;stroke-width:1;stroke-dasharray:4 6}
+.sky-far text{stroke:none;fill:var(--cst-far-text);font-size:13px;font-weight:600}
+.sky-far .cn{font-size:12px;font-style:italic;letter-spacing:.06em}
+.lyra .glow{fill:none;stroke:var(--cst-glow);stroke-width:7;stroke-linecap:round}
+.lyra .ln{fill:none;stroke:var(--cst-line);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:cst-draw 2.4s .3s ease-out forwards}
+.lyra .core{fill:var(--cst-core)}
+.lyra .spark{fill:var(--cst-spark)}
+.lyra .st>g{animation:cst-tw 3.6s ease-in-out infinite;animation-delay:var(--d)}
+.lyra .vega>g{animation-name:cst-pulse}
+.lyra text{fill:var(--cst-label);font-weight:700}
+.lyra .vg{font-size:15px}
+.lyra .nm{font-size:30px;letter-spacing:.32em}
+.lyra .nm-s{font-size:13px;font-weight:600;letter-spacing:.18em;opacity:.75;text-transform:uppercase}
+@keyframes cst-draw{to{stroke-dashoffset:0}}
+@keyframes cst-tw{50%{opacity:.55;transform:scale(.82)}}
+@keyframes cst-pulse{50%{opacity:.8;transform:scale(1.12) rotate(12deg)}}
+@media (prefers-reduced-motion:reduce){.lyra .ln{animation:none;stroke-dashoffset:0}.lyra .st>g{animation:none}}
 /* #endregion */
 
 /* #region [Avatar] */
@@ -30,10 +59,3 @@
 @media (max-width:900px){.hero h1{font-size:40px}}
 /* #endregion */
 
-/* #region [Artwork] */
-.art{margin:0;position:relative;transform:rotate(1.5deg)}
-.art.card{padding:8px}
-.art img,.art canvas{display:block;width:100%;height:auto;border-radius:18px}
-.art figcaption{position:absolute;left:22px;bottom:22px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--overlay);color:var(--on-overlay);font-size:13px;font-weight:700;backdrop-filter:blur(4px)}
-.art figcaption i{color:var(--gold)}
-/* #endregion */
