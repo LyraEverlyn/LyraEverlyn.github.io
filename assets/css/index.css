@@ -12,7 +12,9 @@
 
 /* #region [Grid] Lưới các phần */
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px}
-.meaning{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.meaning{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px}
+.mrow.rev .fig{order:2}
 .awards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .links .wide{grid-column:span 2}
@@ -22,7 +24,9 @@
 @media (max-width:900px){
   .hero-in{grid-template-columns:1fr;padding:36px 16px 52px;gap:16px}
   .sky-stage{width:min(100%,460px);justify-self:center}
-  .about,.meaning,.awards{grid-template-columns:1fr}
+  .about,.awards{grid-template-columns:1fr}
+  .mrow{grid-template-columns:1fr;gap:12px}
+  .mrow.rev .fig{order:0}
   .links{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:480px){

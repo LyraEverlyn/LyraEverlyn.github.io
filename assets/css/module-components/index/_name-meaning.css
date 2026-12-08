@@ -1,16 +1,20 @@
 /**
  * <summary>
- * [NameMeaning] Phần ý nghĩa cái tên: thẻ Lyra, thẻ Everlyn, thẻ ghép và ghi chú cách viết.
+ * [NameMeaning] Phần ý nghĩa cái tên: hàng Lyra (ảnh trái), hàng Everlyn (ảnh phải),
+ * thẻ ghép và ghi chú cách viết. Ảnh nền trong suốt, có quầng sáng phía sau.
  * </summary>
  */
 
 /* #region [NameMeaning] */
-.mc{padding:24px;display:grid;gap:10px;align-content:start;border-top-width:8px}
-.mc h3{margin:0;font-size:26px;font-weight:800;display:flex;align-items:center;gap:10px}
-.mc h3 i{font-size:20px}
-.mc p{margin:0;color:var(--muted)}
-.together{grid-column:1/-1;padding:26px 28px;background:var(--lav-s);display:flex;gap:18px;align-items:flex-start}
+.mrow{align-items:center;padding:12px 0}
+.mrow .fig{display:flex;justify-content:center;align-items:center;height:260px;background:var(--nm-fig)}
+.mrow .fig img{display:block;width:auto;height:auto;max-width:100%;max-height:100%}
+.mrow h3{margin:0 0 10px;font-size:30px;font-weight:800;display:flex;align-items:center;gap:10px}
+.mrow h3 i{font-size:22px}
+.mrow p{margin:0;color:var(--muted);font-size:17px}
+.together{margin-top:12px;padding:26px 28px;background:var(--lav-s);display:flex;gap:18px;align-items:flex-start}
 .together i{font-size:26px;color:var(--gold);margin-top:4px}
 .together p{margin:0;font-size:17px}
 .note{display:flex;gap:12px;align-items:center;margin-top:16px;padding:12px 16px;border-radius:14px;background:var(--gold-s);color:var(--gold-t);font-size:14px;font-weight:600}
+@media (max-width:900px){.mrow .fig{height:190px}.mrow h3{font-size:26px}}
 /* #endregion */
