@@ -5,7 +5,7 @@ Usage:
   python3 tools/encrypt_image.py <original image> <output .bin> [--max-width 1100]
 
 The image is resized to a web-sized copy, re-encoded as WebP and encrypted
-with AES-256-GCM. The key is read from assets/js/protect.js (IMG_KEY), so the
+with AES-256-GCM. The key is read from assets/js/_protect.js (IMG_KEY), so the
 browser can decrypt it and draw it on a canvas. Output format: 12-byte IV +
 ciphertext (with GCM tag). Keep the full-resolution original OUT of the repo.
 
@@ -19,10 +19,10 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 ROOT = Path(__file__).resolve().parent.parent
 
 def read_key():
-    js = (ROOT / "assets/js/protect.js").read_text(encoding="utf-8")
+    js = (ROOT / "assets/js/_protect.js").read_text(encoding="utf-8")
     m = re.search(r"IMG_KEY\s*=\s*'([A-Za-z0-9+/=]+)'", js)
     if not m:
-        sys.exit("IMG_KEY not found in assets/js/protect.js")
+        sys.exit("IMG_KEY not found in assets/js/_protect.js")
     return base64.b64decode(m.group(1))
 
 def main():

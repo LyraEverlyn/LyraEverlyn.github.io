@@ -155,7 +155,7 @@ img{max-width:100%}
 a.chip{color:var(--lav-t)}
 .avatar canvas.face{display:block}
 
-/* ===== Image protection (see assets/js/protect.js) ===== */
+/* ===== Image protection (see assets/js/_protect.js) ===== */
 .protect{position:relative;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .protect canvas,.protect img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;pointer-events:auto}
 .protect canvas{background:linear-gradient(135deg,var(--lav-s),var(--sky-s));opacity:0;transition:opacity .4s,filter .25s}
