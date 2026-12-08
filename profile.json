@@ -31,18 +31,10 @@
   ],
   "achievements": [
     { "title": "First Prize – official Mini World Event", "work": "Sàn Nhảy Bom (map)", "url": "https://events.miniworldgame.com/category/5/detail/1107/works/271979", "results": "https://events.miniworldgame.com/category/5/detail/1107/winners" },
-    { "title": "Mini World Connoisseur – Level 3", "description": "Plays and reviews maps by other players and recommends the best ones to the Hot section of the Mini World library." }
+    { "title": "Mini World Connoisseur – Level 3", "description": "Chosen by Mini World through a trial to become a Connoisseur: scores and reviews maps made by other players and recommends the best ones. Reached level 3 on 2024-05-28 (title: Giáo Sư Sành Sỏi)." }
   ],
   "mini_world": {
-    "mini_id": "62292351",
-    "badges": [
-      { "name": "Giáo Sư Sành Sỏi", "meaning": "Reached Connoisseur level 3", "tier": "3/5", "date": "2024-05-28" },
-      { "name": "Thánh Hóa Trang", "meaning": "Unlocked 60 permanent skins", "tier": "max", "date": "2022-10-21" },
-      { "name": "Bậc Thầy Thuần Hóa", "meaning": "Unlocked 9 divine mounts", "tier": "max", "date": "2021-12-04" },
-      { "name": "Fashionista", "meaning": "Unlocked 200 DIY skins", "tier": "max", "date": "2021-09-22" },
-      { "name": "Bàn Tay Vàng", "meaning": "Grew a garden tree to level 20", "tier": "max", "date": "2021-06-25" },
-      { "name": "Người Nổi Tiếng", "meaning": "Reached 1,000 fans", "tier": "max", "date": "2021-06-21" }
-    ]
+    "mini_id": "62292351"
   },
   "links": {
     "github": "https://github.com/LyraEverlyn",

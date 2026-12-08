@@ -8,7 +8,7 @@ vi/index.html         Trang tiếng Việt → https://lyraeverlyn.github.io/vi/
 assets/css/index.css  Giao diện dùng chung
 assets/js/index.js     Sao, chế độ tối, nhớ ngôn ngữ
 assets/js/_protect.js  Bảo vệ ảnh: giải mã + vẽ canvas, chặn chuột phải/kéo/giữ lâu, làm mờ khi mất focus
-assets/img/           Ảnh công khai (khung avatar, huy chương, huy hiệu, favicon)
+assets/img/           Ảnh công khai (khung avatar, huy chương, favicon)
 assets/img/protected/ Ảnh của Lyra đã mã hóa (avatar, ảnh bìa)
 profile.json          Hồ sơ dạng dữ liệu cho máy/AI đọc
 llms.txt              Tóm tắt cho AI

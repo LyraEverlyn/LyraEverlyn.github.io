@@ -1,33 +1,67 @@
 /**
  * <summary>
- * [Achievements] Thẻ giải thưởng, huy chương và lưới huy hiệu Mini World.
+ * [Achievements] Thẻ thành tích Mini World phong cách huyền thoại: viền sáng xoay, tia sáng quét,
+ * hào quang quanh biểu tượng, sao lấp lánh bay lên. Màu lấy từ biến --leg-* trong theme.
+ * Người dùng bật "giảm chuyển động" sẽ thấy bản tĩnh.
  * </summary>
  */
 
-/* #region [Award] */
-.award{padding:24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}
-.award .big{width:76px;height:76px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:36px}
-.award .medal{width:76px;height:auto;filter:drop-shadow(0 4px 0 var(--drop))}
-.award h3{margin:8px 0 6px;font-size:22px;font-weight:800}
-.award p{margin:0;color:var(--muted)}
-.award .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-@media (max-width:480px){.award{grid-template-columns:1fr}}
+/* #region [Award] Khung thẻ và viền xoay */
+.award{--c1:var(--leg-g1);--c2:var(--leg-g2);--c3:var(--leg-g3);--glow:var(--leg-g-glow);--top:var(--leg-g-top);--ink:var(--leg-g-ink);--chip-tx:var(--leg-g-chip)}
+.award.lav{--c1:var(--leg-l1);--c2:var(--leg-l2);--c3:var(--leg-l3);--glow:var(--leg-l-glow);--top:var(--leg-l-top);--ink:var(--leg-l-ink);--chip-tx:var(--leg-l-chip)}
+.award{position:relative;border-radius:28px;padding:2px;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,var(--c3),var(--leg-edge) 40%,var(--c3));box-shadow:0 20px 60px -22px var(--glow);transition:transform .25s ease-out,box-shadow .3s;will-change:transform;display:flex}
+.award::before{content:"";position:absolute;inset:-75%;z-index:-1;background:conic-gradient(from 0deg,transparent 0 50%,var(--c3) 62%,var(--c1) 72%,var(--leg-hi) 76%,var(--c1) 80%,transparent 92%);animation:awSpin 4.5s linear infinite}
+.award:hover{box-shadow:0 26px 80px -18px var(--glow)}
+.award .in{position:relative;border-radius:26px;background:radial-gradient(120% 80% at 50% -10%,var(--top),var(--leg-bg) 62%);color:var(--leg-text);padding:30px 28px 28px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;justify-items:center;text-align:center;gap:14px;flex:1}
+.award .in::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 38%,var(--leg-shine) 47%,var(--leg-shine-2) 53%,transparent 60%);transform:translateX(-110%);animation:awShine 5.5s ease-in-out infinite}
+.award.lav .in::after{animation-delay:2.7s}
 /* #endregion */
 
-/* #region [Badges] */
-.badges{margin-top:20px;padding:24px}
-.badges h3{margin:0 0 4px;font-size:18px;font-weight:800;display:flex;align-items:center;gap:10px}
-.badges h3 i{color:var(--lav)}
-.badges > p{margin:0 0 18px;color:var(--muted);font-size:14px}
-.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
-.bgrid li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:14px 16px;border-radius:18px;background:var(--row)}
-.bgrid img{width:80px;height:80px;filter:drop-shadow(0 3px 0 var(--drop-soft))}
-.bgrid b{display:block;font-size:15px;line-height:1.3}
-.bgrid p{margin:2px 0 6px;font-size:13px;color:var(--muted);line-height:1.4}
-.bgrid time{font-size:12px;color:var(--muted);font-weight:600}
-.bmeta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
-.tier{display:inline-flex;align-items:center;gap:5px;padding:1px 9px;border-radius:999px;font-size:11px;font-weight:800;background:var(--sky-s);color:var(--sky-t)}
-.tier.max{background:var(--lav-s);color:var(--lav-t)}
-@media (max-width:900px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:480px){.bgrid{grid-template-columns:1fr}}
+/* #region [Emblem] Cúp / huy chương với hào quang */
+.emb{position:relative;width:150px;height:150px;display:grid;place-items:center}
+.emb .rays{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,var(--c1) 0 5deg,transparent 5deg 22.5deg);-webkit-mask:radial-gradient(circle,#000 22%,transparent 70%);mask:radial-gradient(circle,#000 22%,transparent 70%);opacity:.55;animation:awSpin 18s linear infinite}
+.emb .core{position:relative;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,var(--c2),var(--c1) 45%,var(--c3));box-shadow:0 0 0 4px var(--leg-ring),0 0 34px 6px var(--glow);animation:awPulse 2.8s ease-in-out infinite}
+.award.lav .emb .core{background:radial-gradient(circle at 35% 30%,var(--leg-hi),var(--leg-l-core) 40%,var(--c3))}
+.emb .core i{font-size:42px;color:var(--leg-g-icon);filter:drop-shadow(0 2px 0 var(--leg-icon-hi))}
+.emb .core img{width:58px;height:auto;filter:drop-shadow(0 3px 4px var(--leg-drop))}
+/* #endregion */
+
+/* #region [Text] Nhãn, tiêu đề, mô tả, chip */
+.award .tx{display:grid;justify-items:center;align-content:start;gap:10px;position:relative;z-index:1}
+.award .lab{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--ink);background:linear-gradient(90deg,var(--c3),var(--c1),var(--c2),var(--c1),var(--c3));background-size:200% 100%;animation:awFlow 3s linear infinite;box-shadow:0 0 18px -2px var(--glow)}
+.award h3{margin:4px 0 0;font-size:28px;font-weight:800;line-height:1.2;background:linear-gradient(90deg,var(--leg-hi),var(--c2) 30%,var(--c1) 50%,var(--c2) 70%,var(--leg-hi));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:awFlow 4s linear infinite}
+.award p{margin:0;color:var(--leg-muted);max-width:46ch}
+.award .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+.lchip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;color:var(--chip-tx);background:var(--leg-chip);border:1px solid var(--leg-chip-line);text-decoration:none}
+a.lchip:hover{background:var(--leg-chip-h);border-color:var(--c1)}
+/* #endregion */
+
+/* #region [Sparkles] Sao lấp lánh hai bên mép thẻ */
+.sp{position:absolute;font-style:normal;font-size:14px;color:var(--c2);text-shadow:0 0 8px var(--c1);opacity:0;pointer-events:none;animation:awRise 4.2s ease-in-out infinite}
+.sp:nth-of-type(1){left:6%;top:12%;font-size:12px}
+.sp:nth-of-type(2){left:88%;top:20%;font-size:17px;animation-delay:.7s}
+.sp:nth-of-type(3){left:13%;top:76%;font-size:10px;animation-delay:1.4s}
+.sp:nth-of-type(4){left:93%;top:60%;font-size:14px;animation-delay:2.1s}
+.sp:nth-of-type(5){left:81%;top:84%;font-size:18px;animation-delay:2.8s}
+.sp:nth-of-type(6){left:3%;top:44%;font-size:15px;animation-delay:3.5s}
+/* #endregion */
+
+/* #region [Motion] Keyframes và bản tĩnh */
+@keyframes awSpin{to{transform:rotate(360deg)}}
+@keyframes awShine{0%,55%{transform:translateX(-110%)}80%,100%{transform:translateX(110%)}}
+@keyframes awPulse{50%{box-shadow:0 0 0 4px var(--leg-ring-2),0 0 54px 14px var(--glow)}}
+@keyframes awFlow{to{background-position:-200% 0}}
+@keyframes awRise{0%{opacity:0;transform:translateY(10px) scale(.6)}30%{opacity:1}70%{opacity:.8}100%{opacity:0;transform:translateY(-36px) scale(1)}}
+@media (prefers-reduced-motion:reduce){
+  .award,.award *,.award .in::after{animation:none !important;transition:none !important}
+  .award::before{display:none}
+  .sp{opacity:.6}
+}
+/* #endregion */
+
+/* #region [Responsive] */
+@media (max-width:480px){
+  .award .in{padding:26px 20px}
+  .award h3{font-size:25px}
+}
 /* #endregion */

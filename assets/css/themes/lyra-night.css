@@ -30,6 +30,15 @@
   /* khối "Lyra + Everlyn =": luôn là trời đêm ở cả hai chế độ */
   --eq-bg:radial-gradient(600px 220px at 50% 50%,rgba(120,150,255,.22),transparent 70%),linear-gradient(160deg,#1E2160,#111441);
   --eq-line:#2A2F6E; --eq-text:#EEF0FF; --eq-muted:#A8ACD9; --eq-r:#B6AAFF;
+  /* thẻ thành tích huyền thoại: luôn là nền trời đêm ở cả hai chế độ */
+  --leg-bg:#0E1238; --leg-text:#EEF0FF; --leg-muted:#BFC3EA; --leg-hi:#FFFFFF;
+  --leg-edge:rgba(255,255,255,.08); --leg-ring:rgba(255,255,255,.12); --leg-ring-2:rgba(255,255,255,.18);
+  --leg-shine:rgba(255,255,255,.16); --leg-shine-2:rgba(255,255,255,.04); --leg-drop:rgba(0,0,0,.35); --leg-icon-hi:rgba(255,255,255,.5);
+  --leg-chip:rgba(255,255,255,.06); --leg-chip-h:rgba(255,255,255,.12); --leg-chip-line:rgba(255,255,255,.14);
+  --leg-g1:#FFC94D; --leg-g2:#FFF1B8; --leg-g3:#B97E0C; --leg-g-glow:rgba(255,190,60,.45); --leg-g-top:#3A2E12;
+  --leg-g-ink:#3A2600; --leg-g-icon:#5A3A00; --leg-g-chip:#FFE9A8;
+  --leg-l1:#B6AAFF; --leg-l2:#FFE6A0; --leg-l3:#6E5BE0; --leg-l-glow:rgba(150,130,255,.45); --leg-l-top:#2A2463;
+  --leg-l-ink:#1E1660; --leg-l-core:#CFC7FF; --leg-l-chip:#DCD5FF;
   /* lớp phủ: chú thích ảnh, thông báo */
   --overlay:rgba(14,16,51,.72); --toast-bg:#171A45; --on-overlay:#FFFFFF;
   --drop:rgba(0,0,0,.12); --drop-soft:rgba(0,0,0,.1); --toast-shadow:rgba(0,0,0,.25);

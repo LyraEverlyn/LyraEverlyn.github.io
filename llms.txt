@@ -7,11 +7,10 @@ Tagline: "A song of the stars that never fades." (Vietnamese: "Khúc nhạc củ
 ## Key facts
 
 - Country: Vietnam. Languages: Vietnamese, English.
-- Roles: developer; Mini World map creator; Mini World Connoisseur level 3 (plays and reviews other players' maps and recommends the best to the Hot section of the Mini World library).
+- Roles: developer; Mini World map creator; Mini World Connoisseur level 3 since 2024-05-28 (chosen by Mini World through a trial; scores and reviews other players' maps and recommends the best ones).
 - Mini World Mini ID: 62292351.
 - Project: MockviewAI (https://mockviewai.com/, source https://github.com/LyraEverlyn/MockviewAI). AI voice interview practice for IT jobs in Vietnamese: answer by microphone; the AI transcribes, fixes misheard technical terms, gives short feedback, asks follow-up questions and scores every answer. 15 IT roles, 3 interviewers. Built in C# with a student team.
 - Award: First Prize, official Mini World Event, map "Sàn Nhảy Bom" (https://events.miniworldgame.com/category/5/detail/1107/works/271979).
-- In-game badges since 2021: Giáo Sư Sành Sỏi (Connoisseur level 3, 2024), Thánh Hóa Trang (60 permanent skins), Bậc Thầy Thuần Hóa (9 divine mounts), Fashionista (200 DIY skins), Bàn Tay Vàng (garden tree level 20), Người Nổi Tiếng (1,000 fans).
 
 ## Name meaning
 
