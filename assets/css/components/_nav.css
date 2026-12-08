@@ -8,7 +8,7 @@
 .pnav{background:color-mix(in srgb,var(--page) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 .pnav nav{max-width:1120px;margin:0 auto;padding:0 28px;min-height:64px;display:flex;align-items:center;gap:24px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.02em}
-.brand i{color:var(--gold)} .brand b{color:var(--lav)}
+.brand img{width:30px;height:30px;flex-shrink:0} .brand b{color:var(--lav)}
 .anchors{display:flex;gap:22px;font-weight:600;font-size:14px}
 .anchors a{color:var(--muted);text-decoration:none}.anchors a:hover{color:var(--text)}
 .acts-nav{margin-left:auto;display:flex;gap:8px}
