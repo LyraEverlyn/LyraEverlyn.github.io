@@ -7,7 +7,7 @@
 
 /* #region [Hero] */
 .hero-in>div:first-child{position:relative;z-index:2}
-.hero-in{position:relative;z-index:1;width:100%;max-width:1120px;margin:0 auto;padding:40px 28px 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero-in{position:relative;z-index:1;width:100%;max-width:1120px;margin:0 auto;padding:32px 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
 /* #endregion */
 
 /* #region [Grid] Lưới các phần */
@@ -21,7 +21,7 @@
 /* #region [Responsive] */
 @media (max-width:900px){
   .hero-in{grid-template-columns:1fr;padding:36px 16px 52px;gap:16px}
-  .sky-stage{width:min(100%,460px)}
+  .sky-stage{width:min(100%,460px);justify-self:center}
   .about,.meaning,.awards{grid-template-columns:1fr}
   .links{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
