@@ -43,7 +43,7 @@
 
 
 /* #region [Title] */
-.hero h1{margin:0;font-family:'Great Vibes',cursive;font-size:92px;line-height:1.05;font-weight:400;letter-spacing:0}
+.hero h1{margin:0;font-family:'Great Vibes',cursive;font-size:92px;line-height:1.05;font-weight:400;font-style:normal;letter-spacing:0}
 .hero h1 .r{color:var(--lav);position:relative}
 .hero h1 .r::after{content:"\2726";position:absolute;top:-.05em;right:-.15em;font-size:.32em;color:var(--gold)}
 .tag{margin:8px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-size:25px;font-weight:500;font-style:italic;color:var(--muted)}

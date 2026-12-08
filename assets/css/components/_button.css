@@ -16,10 +16,13 @@
 
 /* #region [Chip] */
 .chip{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:none;border-radius:999px;font:700 14px 'Lora',Georgia,serif;text-decoration:none;background:var(--lav-s);color:var(--lav-t);cursor:pointer}
-@media (max-width:480px){.acts-nav .chip{padding:0 12px}}
+/* Nút chỉ có icon (đổi ngôn ngữ, đổi giao diện): tròn, cùng kích thước */
+.chip.ic-only{width:42px;padding:0;justify-content:center;font-size:17px}
+@media (max-width:480px){.acts-nav .chip:not(.ic-only){padding:0 12px}}
 /* #endregion */
 
 /* #region [Label] */
+.lab,.pill{font-family:'Lora',Georgia,serif;font-style:normal}
 .lab{display:inline-flex;align-items:center;gap:6px;padding:2px 12px;border-radius:999px;font-size:12px;font-weight:800}
 .pill{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
 /* #endregion */

@@ -44,7 +44,7 @@
 /* #region [Text] Nhãn, tiêu đề, mô tả, chip */
 .award .tx{display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;z-index:1;height:100%}
 .award .lab{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--ink);background:linear-gradient(90deg,var(--ray),var(--core),var(--ray-2),var(--ray));background-size:200% 100%;animation:awFlow 4s linear infinite;box-shadow:0 0 18px -2px var(--glow)}
-.award h3{margin:4px 0 0;font-size:28px;font-weight:800;line-height:1.2;color:var(--text);text-shadow:0 0 22px var(--glow)}
+.award h3{margin:4px 0 0;font-size:28px;font-weight:600;line-height:1.2;color:var(--text);text-shadow:0 0 22px var(--glow)}
 .award p{margin:0;color:var(--muted);max-width:46ch}
 .award .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:auto;padding-top:4px}
 .award span.chip{cursor:default}
@@ -63,7 +63,7 @@
 .art a::before{content:"";position:absolute;inset:-24px;background:url(/assets/img/team-minh-chat.webp) center bottom/cover;filter:blur(14px)}
 .art a img{position:relative;display:block;width:86.5%;height:auto;margin:1.9% auto 0}
 .art .frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.exhibit .txt h3{margin:0 0 10px;font-size:30px;font-weight:800;display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.exhibit .txt h3{margin:0 0 10px;font-size:30px;font-weight:600;display:flex;align-items:center;flex-wrap:wrap;gap:10px}
 .exhibit .txt h3 i{font-size:22px;color:var(--ex-initial)}
 .exhibit .txt p{margin:0 0 12px;color:var(--muted);font-size:17px}
 .exhibit .txt .credit{font-size:13px;font-style:italic}
@@ -73,6 +73,7 @@
 @keyframes exBreath{50%{opacity:.75}}
 @media (max-width:900px){
   .exhibit{grid-template-columns:1fr;gap:20px;margin-top:-60px}
+  .wall{overflow-x:clip}
   .exhibit .txt h3{font-size:26px}
   .art{width:320px}
 }
