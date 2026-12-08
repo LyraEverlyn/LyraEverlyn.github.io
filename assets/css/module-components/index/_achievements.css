@@ -1,43 +1,58 @@
 /**
  * <summary>
- * [Achievements] Thẻ thành tích Mini World phong cách huyền thoại: viền sáng xoay, tia sáng quét,
+ * [Achievements] Thẻ thành tích Mini World phong cách huyền thoại: nền trong suốt, hào quang tia sáng; Giải Nhất là mặt trời, Người sành sỏi là trăng lưỡi liềm (SVG nét mảnh, quỹ đạo, sao),
  * hào quang quanh biểu tượng, sao lấp lánh bay lên. Màu lấy từ biến --leg-* trong theme.
  * Người dùng bật "giảm chuyển động" sẽ thấy bản tĩnh.
  * </summary>
  */
 
-/* #region [Award] Khung thẻ và viền xoay */
-.award{--c1:var(--leg-g1);--c2:var(--leg-g2);--c3:var(--leg-g3);--glow:var(--leg-g-glow);--top:var(--leg-g-top);--ink:var(--leg-g-ink);--chip-tx:var(--leg-g-chip)}
-.award.lav{--c1:var(--leg-l1);--c2:var(--leg-l2);--c3:var(--leg-l3);--glow:var(--leg-l-glow);--top:var(--leg-l-top);--ink:var(--leg-l-ink);--chip-tx:var(--leg-l-chip)}
-.award{position:relative;border-radius:28px;padding:2px;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,var(--c3),var(--leg-edge) 40%,var(--c3));box-shadow:0 20px 60px -22px var(--glow);transition:transform .25s ease-out,box-shadow .3s;will-change:transform;display:flex}
-.award::before{content:"";position:absolute;inset:-75%;z-index:-1;background:conic-gradient(from 0deg,transparent 0 50%,var(--c3) 62%,var(--c1) 72%,var(--leg-hi) 76%,var(--c1) 80%,transparent 92%);animation:awSpin 4.5s linear infinite}
-.award:hover{box-shadow:0 26px 80px -18px var(--glow)}
-.award .in{position:relative;border-radius:26px;background:radial-gradient(120% 80% at 50% -10%,var(--top),var(--leg-bg) 62%);color:var(--leg-text);padding:30px 28px 28px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;justify-items:center;text-align:center;gap:14px;flex:1}
-.award .in::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 38%,var(--leg-shine) 47%,var(--leg-shine-2) 53%,transparent 60%);transform:translateX(-110%);animation:awShine 5.5s ease-in-out infinite}
-.award.lav .in::after{animation-delay:2.7s}
+/* #region [Award] Thẻ nền trong suốt */
+.award{--ray:var(--leg-g-ray);--ray-2:var(--leg-g-ray-2);--core:var(--leg-g-core);--glow:var(--leg-g-glow);--ink:var(--leg-g-ink);--line:var(--leg-g-line);--s0:var(--leg-g-s0);--s1:var(--leg-g-s1);--s2:var(--leg-g-s2)}
+.award.lav{--ray:var(--leg-l-ray);--ray-2:var(--leg-l-ray-2);--core:var(--leg-l-core);--glow:var(--leg-l-glow);--ink:var(--leg-l-ink);--line:var(--leg-l-line);--s0:var(--leg-l-s0);--s1:var(--leg-l-s1);--s2:var(--leg-l-s2)}
+.awards{overflow-x:clip}
+.award{position:relative;display:grid;grid-template-rows:auto 1fr;justify-items:center;text-align:center;gap:10px;padding:0 20px 20px;transition:transform .25s ease-out;will-change:transform}
 /* #endregion */
 
-/* #region [Emblem] Cúp / huy chương với hào quang */
-.emb{position:relative;width:150px;height:150px;display:grid;place-items:center}
-.emb .rays{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,var(--c1) 0 5deg,transparent 5deg 22.5deg);-webkit-mask:radial-gradient(circle,#000 22%,transparent 70%);mask:radial-gradient(circle,#000 22%,transparent 70%);opacity:.55;animation:awSpin 18s linear infinite}
-.emb .core{position:relative;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,var(--c2),var(--c1) 45%,var(--c3));box-shadow:0 0 0 4px var(--leg-ring),0 0 34px 6px var(--glow);animation:awPulse 2.8s ease-in-out infinite}
-.award.lav .emb .core{background:radial-gradient(circle at 35% 30%,var(--leg-hi),var(--leg-l-core) 40%,var(--c3))}
-.emb .core i{font-size:42px;color:var(--leg-g-icon);filter:drop-shadow(0 2px 0 var(--leg-icon-hi))}
-.emb .core img{width:58px;height:auto;filter:drop-shadow(0 3px 4px var(--leg-drop))}
+/* #region [Aura] Hào quang tia sáng tỏa sau biểu tượng */
+.emb{position:relative;width:300px;height:250px;display:grid;place-items:center}
+.emb .aura{position:absolute;left:50%;top:50%;width:400px;height:400px;margin:-200px 0 0 -200px;pointer-events:none;-webkit-mask:radial-gradient(circle,#000 8%,rgba(0,0,0,.6) 30%,transparent 68%);mask:radial-gradient(circle,#000 8%,rgba(0,0,0,.6) 30%,transparent 68%)}
+.emb .aura::before,.emb .aura::after{content:"";position:absolute;inset:0;border-radius:50%}
+.emb .aura::before{background:conic-gradient(from 0deg,transparent 0deg,transparent 0.7deg,var(--ray) 2.6deg,transparent 4.6deg,transparent 20.0deg,var(--ray) 21.7deg,transparent 23.4deg,transparent 34.5deg,var(--ray) 37.1deg,transparent 39.7deg,transparent 46.5deg,var(--ray) 49.6deg,transparent 52.6deg,transparent 63.0deg,var(--ray) 65.8deg,transparent 68.6deg,transparent 80.6deg,var(--ray) 82.4deg,transparent 84.2deg,transparent 97.7deg,var(--ray) 101.7deg,transparent 105.6deg,transparent 113.4deg,var(--ray) 115.6deg,transparent 117.7deg,transparent 131.7deg,var(--ray) 136.0deg,transparent 140.4deg,transparent 149.3deg,var(--ray) 152.0deg,transparent 154.7deg,transparent 170.0deg,var(--ray) 171.6deg,transparent 173.3deg,transparent 184.7deg,var(--ray) 187.0deg,transparent 189.4deg,transparent 195.7deg,var(--ray) 197.5deg,transparent 199.4deg,transparent 211.3deg,var(--ray) 215.3deg,transparent 219.2deg,transparent 227.3deg,var(--ray) 230.6deg,transparent 233.8deg,transparent 248.1deg,var(--ray) 250.7deg,transparent 253.3deg,transparent 264.6deg,var(--ray) 266.3deg,transparent 268.0deg,transparent 276.6deg,var(--ray) 278.7deg,transparent 280.8deg,transparent 297.3deg,var(--ray) 300.1deg,transparent 302.9deg,transparent 310.2deg,var(--ray) 313.5deg,transparent 316.7deg,transparent 328.6deg,var(--ray) 331.0deg,transparent 333.4deg,transparent 346.5deg,var(--ray) 350.1deg,transparent 353.7deg,transparent 360deg);filter:blur(2px);animation:awSpin 60s linear infinite}
+.emb .aura::after{background:conic-gradient(from 0deg,transparent 0deg,transparent 0.1deg,var(--ray-2) 1.3deg,transparent 2.5deg,transparent 11.9deg,var(--ray-2) 13.4deg,transparent 14.8deg,transparent 24.2deg,var(--ray-2) 25.0deg,transparent 25.9deg,transparent 36.2deg,var(--ray-2) 37.0deg,transparent 37.7deg,transparent 43.2deg,var(--ray-2) 44.6deg,transparent 45.9deg,transparent 52.7deg,var(--ray-2) 53.7deg,transparent 54.8deg,transparent 62.5deg,var(--ray-2) 63.7deg,transparent 65.0deg,transparent 77.0deg,var(--ray-2) 78.2deg,transparent 79.3deg,transparent 88.4deg,var(--ray-2) 89.3deg,transparent 90.3deg,transparent 97.8deg,var(--ray-2) 99.0deg,transparent 100.2deg,transparent 107.9deg,var(--ray-2) 109.0deg,transparent 110.0deg,transparent 119.4deg,var(--ray-2) 120.9deg,transparent 122.5deg,transparent 128.3deg,var(--ray-2) 129.6deg,transparent 130.8deg,transparent 136.7deg,var(--ray-2) 138.0deg,transparent 139.3deg,transparent 150.1deg,var(--ray-2) 151.7deg,transparent 153.3deg,transparent 162.3deg,var(--ray-2) 163.2deg,transparent 164.1deg,transparent 170.2deg,var(--ray-2) 171.5deg,transparent 172.7deg,transparent 179.1deg,var(--ray-2) 180.1deg,transparent 181.2deg,transparent 190.8deg,var(--ray-2) 191.5deg,transparent 192.2deg,transparent 200.1deg,var(--ray-2) 201.5deg,transparent 202.9deg,transparent 211.6deg,var(--ray-2) 212.4deg,transparent 213.3deg,transparent 223.0deg,var(--ray-2) 224.4deg,transparent 225.9deg,transparent 232.3deg,var(--ray-2) 233.4deg,transparent 234.4deg,transparent 245.0deg,var(--ray-2) 246.4deg,transparent 247.9deg,transparent 257.0deg,var(--ray-2) 258.5deg,transparent 259.9deg,transparent 265.2deg,var(--ray-2) 266.2deg,transparent 267.2deg,transparent 275.7deg,var(--ray-2) 277.2deg,transparent 278.7deg,transparent 290.2deg,var(--ray-2) 291.0deg,transparent 291.7deg,transparent 296.6deg,var(--ray-2) 297.4deg,transparent 298.2deg,transparent 307.2deg,var(--ray-2) 308.3deg,transparent 309.4deg,transparent 319.9deg,var(--ray-2) 320.8deg,transparent 321.6deg,transparent 327.2deg,var(--ray-2) 328.3deg,transparent 329.3deg,transparent 339.6deg,var(--ray-2) 340.8deg,transparent 341.9deg,transparent 353.2deg,var(--ray-2) 354.5deg,transparent 355.7deg,transparent 360deg);filter:blur(.6px);animation:awSpin 90s linear infinite reverse}
+.emb .bloom{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;background:radial-gradient(circle,var(--core) 0 18%,var(--glow) 45%,transparent 70%);animation:awBloom 3.2s ease-in-out infinite}
+.emb .core{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.emb .core i{font-size:40px;color:var(--leg-icon);filter:drop-shadow(0 1px 0 var(--s0))}
+.emb .core img{width:56px;height:auto;transform:translate(22px,-6px);filter:drop-shadow(0 3px 4px var(--leg-drop)) drop-shadow(0 0 10px var(--glow));animation:awBob 4s ease-in-out infinite}
+/* #endregion */
+
+/* #region [SunMoon] Mặt trời (Giải Nhất) và trăng lưỡi liềm (Người sành sỏi) nét mảnh, quỹ đạo, sao */
+.sm{position:absolute;left:50%;top:50%;width:240px;height:240px;margin:-120px 0 0 -120px;overflow:visible;filter:drop-shadow(0 0 12px var(--glow))}
+.sm .s0,.sm .m0{stop-color:var(--s0)} .sm .s1,.sm .m1{stop-color:var(--s1)} .sm .s2,.sm .m2{stop-color:var(--s2)}
+.sm .orb{fill:none;stroke:var(--line);stroke-width:.8;opacity:.55;transform-origin:120px 120px;animation:awSpin 80s linear infinite}
+.sm .orb .dash{stroke-dasharray:6 5}
+.sm .orb .dot{stroke-dasharray:1 5;stroke-linecap:round;stroke-width:1.4}
+.sm .orb .pl{fill:var(--line);stroke:none}
+.sm .rays{fill:url(#sunG);stroke:var(--line);stroke-width:1.2;stroke-linejoin:round;transform-origin:120px 120px;animation:awSpin 40s linear infinite}
+.sm .body{stroke:var(--line);stroke-width:1.4}
+.sun .body{fill:url(#sunG)}
+.moon .body{fill:url(#moonG)}
+.sm .ring{fill:none;stroke:var(--line);stroke-width:.9;stroke-dasharray:2 3;opacity:.8}
+.moon .cres{transform-origin:120px 120px;animation:awRock 6s ease-in-out infinite}
+.sm .st{fill:var(--s0);stroke:var(--line);stroke-width:.8;transform-box:fill-box;transform-origin:center;animation:awTwinkle 3s ease-in-out infinite}
+.sm .st:nth-child(2n){animation-delay:1.2s}.sm .st:nth-child(3n){animation-delay:2.1s}
 /* #endregion */
 
 /* #region [Text] Nhãn, tiêu đề, mô tả, chip */
-.award .tx{display:grid;justify-items:center;align-content:start;gap:10px;position:relative;z-index:1}
-.award .lab{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--ink);background:linear-gradient(90deg,var(--c3),var(--c1),var(--c2),var(--c1),var(--c3));background-size:200% 100%;animation:awFlow 3s linear infinite;box-shadow:0 0 18px -2px var(--glow)}
-.award h3{margin:4px 0 0;font-size:28px;font-weight:800;line-height:1.2;background:linear-gradient(90deg,var(--leg-hi),var(--c2) 30%,var(--c1) 50%,var(--c2) 70%,var(--leg-hi));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:awFlow 4s linear infinite}
-.award p{margin:0;color:var(--leg-muted);max-width:46ch}
-.award .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px}
-.lchip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;color:var(--chip-tx);background:var(--leg-chip);border:1px solid var(--leg-chip-line);text-decoration:none}
-a.lchip:hover{background:var(--leg-chip-h);border-color:var(--c1)}
+.award .tx{display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;z-index:1;height:100%}
+.award .lab{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--ink);background:linear-gradient(90deg,var(--ray),var(--core),var(--ray-2),var(--ray));background-size:200% 100%;animation:awFlow 4s linear infinite;box-shadow:0 0 18px -2px var(--glow)}
+.award h3{margin:4px 0 0;font-size:28px;font-weight:800;line-height:1.2;color:var(--text);text-shadow:0 0 22px var(--glow)}
+.award p{margin:0;color:var(--muted);max-width:46ch}
+.award .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:auto;padding-top:4px}
+.award span.chip{cursor:default}
 /* #endregion */
 
 /* #region [Sparkles] Sao lấp lánh hai bên mép thẻ */
-.sp{position:absolute;font-style:normal;font-size:14px;color:var(--c2);text-shadow:0 0 8px var(--c1);opacity:0;pointer-events:none;animation:awRise 4.2s ease-in-out infinite}
+.sp{position:absolute;font-style:normal;font-size:14px;color:var(--ray-2);text-shadow:0 0 8px var(--glow);opacity:0;pointer-events:none;animation:awRise 4.2s ease-in-out infinite}
 .sp:nth-of-type(1){left:6%;top:12%;font-size:12px}
 .sp:nth-of-type(2){left:88%;top:20%;font-size:17px;animation-delay:.7s}
 .sp:nth-of-type(3){left:13%;top:76%;font-size:10px;animation-delay:1.4s}
@@ -48,20 +63,21 @@ a.lchip:hover{background:var(--leg-chip-h);border-color:var(--c1)}
 
 /* #region [Motion] Keyframes và bản tĩnh */
 @keyframes awSpin{to{transform:rotate(360deg)}}
-@keyframes awShine{0%,55%{transform:translateX(-110%)}80%,100%{transform:translateX(110%)}}
-@keyframes awPulse{50%{box-shadow:0 0 0 4px var(--leg-ring-2),0 0 54px 14px var(--glow)}}
-@keyframes awFlow{to{background-position:-200% 0}}
+@keyframes awRock{50%{transform:rotate(-6deg)}}
+@keyframes awBob{50%{transform:translate(22px,-12px)}}
+@keyframes awTwinkle{50%{transform:scale(.55);opacity:.5}}
+@keyframes awBloom{50%{transform:scale(1.12);opacity:.85}}
+@keyframes awFlow{to{background-position:-200% -200%}}
 @keyframes awRise{0%{opacity:0;transform:translateY(10px) scale(.6)}30%{opacity:1}70%{opacity:.8}100%{opacity:0;transform:translateY(-36px) scale(1)}}
 @media (prefers-reduced-motion:reduce){
-  .award,.award *,.award .in::after{animation:none !important;transition:none !important}
-  .award::before{display:none}
+  .award,.award *,.award *::before,.award *::after{animation:none !important;transition:none !important}
   .sp{opacity:.6}
 }
 /* #endregion */
 
 /* #region [Responsive] */
 @media (max-width:480px){
-  .award .in{padding:26px 20px}
+  .emb{width:260px;height:220px}
   .award h3{font-size:25px}
 }
 /* #endregion */

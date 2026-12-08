@@ -30,15 +30,12 @@
   /* khối "Lyra + Everlyn =": luôn là trời đêm ở cả hai chế độ */
   --eq-bg:radial-gradient(600px 220px at 50% 50%,rgba(120,150,255,.22),transparent 70%),linear-gradient(160deg,#1E2160,#111441);
   --eq-line:#2A2F6E; --eq-text:#EEF0FF; --eq-muted:#A8ACD9; --eq-r:#B6AAFF;
-  /* thẻ thành tích huyền thoại: luôn là nền trời đêm ở cả hai chế độ */
-  --leg-bg:#0E1238; --leg-text:#EEF0FF; --leg-muted:#BFC3EA; --leg-hi:#FFFFFF;
-  --leg-edge:rgba(255,255,255,.08); --leg-ring:rgba(255,255,255,.12); --leg-ring-2:rgba(255,255,255,.18);
-  --leg-shine:rgba(255,255,255,.16); --leg-shine-2:rgba(255,255,255,.04); --leg-drop:rgba(0,0,0,.35); --leg-icon-hi:rgba(255,255,255,.5);
-  --leg-chip:rgba(255,255,255,.06); --leg-chip-h:rgba(255,255,255,.12); --leg-chip-line:rgba(255,255,255,.14);
-  --leg-g1:#FFC94D; --leg-g2:#FFF1B8; --leg-g3:#B97E0C; --leg-g-glow:rgba(255,190,60,.45); --leg-g-top:#3A2E12;
-  --leg-g-ink:#3A2600; --leg-g-icon:#5A3A00; --leg-g-chip:#FFE9A8;
-  --leg-l1:#B6AAFF; --leg-l2:#FFE6A0; --leg-l3:#6E5BE0; --leg-l-glow:rgba(150,130,255,.45); --leg-l-top:#2A2463;
-  --leg-l-ink:#1E1660; --leg-l-core:#CFC7FF; --leg-l-chip:#DCD5FF;
+  /* thẻ thành tích: hào quang tia sáng sau cúp và huy chương */
+  --leg-g-ray:rgba(255,170,20,.75); --leg-g-ray-2:rgba(255,205,90,.9); --leg-g-core:#FFE7A3; --leg-g-glow:rgba(255,185,40,.45);
+  --leg-l-ray:rgba(110,120,255,.7); --leg-l-ray-2:rgba(150,170,255,.9); --leg-l-core:#D8DEFF; --leg-l-glow:rgba(120,120,255,.4);
+  --leg-g-ink:#3A2600; --leg-l-ink:#1E1660; --leg-drop:rgba(0,0,0,.3); --leg-icon:#6B3B00;
+  --leg-g-line:#C98A12; --leg-g-s0:#FFF4C8; --leg-g-s1:#FFC94D; --leg-g-s2:#E99A10;
+  --leg-l-line:#6E78C8; --leg-l-s0:#FFFFFF; --leg-l-s1:#DCE2FF; --leg-l-s2:#9AA6E8;
   /* lớp phủ: chú thích ảnh, thông báo */
   --overlay:rgba(14,16,51,.72); --toast-bg:#171A45; --on-overlay:#FFFFFF;
   --drop:rgba(0,0,0,.12); --drop-soft:rgba(0,0,0,.1); --toast-shadow:rgba(0,0,0,.25);
@@ -58,5 +55,10 @@
   --cst-halo:rgba(120,200,255,.6); --cst-spark:rgba(200,235,255,.95); --cst-label:#E4ECFF;
   --cst-tri:rgba(255,255,255,.38); --cst-near:rgba(110,150,255,.6); --cst-near-star:#DCE6FF; --cst-name:#7FA2FF; --cst-neb:rgba(60,110,230,.3);
   --nm-fig:radial-gradient(closest-side,rgba(182,170,255,.14),transparent);
+  /* hào quang sáng trắng xanh trên nền đêm */
+  --leg-g-ray:rgba(255,200,80,.75); --leg-g-ray-2:rgba(255,244,210,.95); --leg-g-core:#FFFFFF; --leg-g-glow:rgba(255,200,80,.4);
+  --leg-l-ray:rgba(90,140,255,.75); --leg-l-ray-2:rgba(220,236,255,.95); --leg-l-core:#FFFFFF; --leg-l-glow:rgba(110,150,255,.4);
+  --leg-g-line:#FFD36B; --leg-g-s0:#FFFBE6; --leg-g-s1:#FFD36B; --leg-g-s2:#F2A516;
+  --leg-l-line:#C4D2FF; --leg-l-s0:#FFFFFF; --leg-l-s1:#DDE6FF; --leg-l-s2:#A9B8F0;
 }
 /* #endregion */
