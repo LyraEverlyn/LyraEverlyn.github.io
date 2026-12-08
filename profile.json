@@ -31,10 +31,12 @@
   ],
   "achievements": [
     { "title": "First Prize – official Mini World Event", "work": "Sàn Nhảy Bom (map)", "url": "https://events.miniworldgame.com/category/5/detail/1107/works/271979", "results": "https://events.miniworldgame.com/category/5/detail/1107/winners" },
-    { "title": "Mini World Connoisseur – Level 3", "description": "Chosen by Mini World through a trial to become a Connoisseur: scores and reviews maps made by other players and recommends the best ones. Reached level 3 on 2024-05-28 (title: Giáo Sư Sành Sỏi)." }
+    { "title": "Mini World Connoisseur – Level 3", "description": "Chosen by Mini World through a trial to become a Connoisseur: scores and reviews maps made by other players and recommends the best ones. Reached level 3 on 2024-05-28 (title: Giáo Sư Sành Sỏi)." },
+    { "title": "Mini World Challenge TEAM MÌNH CHẤT", "description": "Team Everlyn Và Đồng Bọn named in the official results.", "url": "https://web.facebook.com/photo/?fbid=1930321571347623" }
   ],
   "mini_world": {
-    "mini_id": "62292351"
+    "mini_id": "62292351",
+    "team": { "name": "Everlyn Và Đồng Bọn", "role": "founder and leader", "members": "builders, developers, survival players", "highlights": ["survival server for members", "Connoisseur crew that reviews and appraises maps and helps with codeblocks and scripts"], "url": "https://web.facebook.com/share/p/1QshZaV53S/" }
   },
   "links": {
     "github": "https://github.com/LyraEverlyn",

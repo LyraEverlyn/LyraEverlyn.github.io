@@ -11,6 +11,8 @@ Tagline: "A song of the stars that never fades." (Vietnamese: "Khúc nhạc củ
 - Mini World Mini ID: 62292351.
 - Project: MockviewAI (https://mockviewai.com/, source https://github.com/LyraEverlyn/MockviewAI). AI voice interview practice for IT jobs in Vietnamese: answer by microphone; the AI transcribes, fixes misheard technical terms, gives short feedback, asks follow-up questions and scores every answer. 15 IT roles, 3 interviewers. Built in C# with a student team.
 - Award: First Prize, official Mini World Event, map "Sàn Nhảy Bom" (https://events.miniworldgame.com/category/5/detail/1107/works/271979).
+- Team challenge: team "Everlyn Và Đồng Bọn" named in the official results of Mini World's "TEAM MÌNH CHẤT" challenge (announcement: https://web.facebook.com/photo/?fbid=1930321571347623).
+- Team: Lyra Everlyn founded and leads the Mini World team "Everlyn Và Đồng Bọn" (builders, developers, survival players; a survival server for members; a Connoisseur crew that reviews maps and helps with codeblocks and scripts). Recruitment post: https://web.facebook.com/share/p/1QshZaV53S/
 
 ## Name meaning
 

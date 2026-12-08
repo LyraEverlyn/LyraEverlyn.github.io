@@ -36,6 +36,10 @@
   --leg-g-ink:#3A2600; --leg-l-ink:#1E1660; --leg-drop:rgba(0,0,0,.3); --leg-icon:#6B3B00;
   --leg-g-line:#C98A12; --leg-g-s0:#FFF4C8; --leg-g-s1:#FFC94D; --leg-g-s2:#E99A10;
   --leg-l-line:#6E78C8; --leg-l-s0:#FFFFFF; --leg-l-s1:#DCE2FF; --leg-l-s2:#9AA6E8;
+  /* trưng bày kiểu bảo tàng: đèn rọi xuống tranh có khung */
+  --ex-spot:rgba(255,196,90,.30); --ex-pool:rgba(255,190,80,.20); --ex-shadow:rgba(30,20,60,.35);
+  --ex-lamp:linear-gradient(180deg,#4A4F7A,#23284F); --ex-lamp-rod:#3A3F66; --ex-lamp-light:#FFF4D6;
+  --ex-initial:#C98A12;
   /* lớp phủ: chú thích ảnh, thông báo */
   --overlay:rgba(14,16,51,.72); --toast-bg:#171A45; --on-overlay:#FFFFFF;
   --drop:rgba(0,0,0,.12); --drop-soft:rgba(0,0,0,.1); --toast-shadow:rgba(0,0,0,.25);
@@ -59,6 +63,7 @@
   --leg-g-ray:rgba(255,200,80,.75); --leg-g-ray-2:rgba(255,244,210,.95); --leg-g-core:#FFFFFF; --leg-g-glow:rgba(255,200,80,.4);
   --leg-l-ray:rgba(90,140,255,.75); --leg-l-ray-2:rgba(220,236,255,.95); --leg-l-core:#FFFFFF; --leg-l-glow:rgba(110,150,255,.4);
   --leg-g-line:#FFD36B; --leg-g-s0:#FFFBE6; --leg-g-s1:#FFD36B; --leg-g-s2:#F2A516;
+  --ex-spot:rgba(255,236,190,.26); --ex-pool:rgba(255,226,160,.16); --ex-shadow:rgba(0,0,0,.6); --ex-initial:#FFC94D;
   --leg-l-line:#C4D2FF; --leg-l-s0:#FFFFFF; --leg-l-s1:#DDE6FF; --leg-l-s2:#A9B8F0;
 }
 /* #endregion */
