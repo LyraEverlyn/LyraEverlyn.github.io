@@ -1,0 +1,15 @@
+/**
+ * <summary>
+ * [Base] Kiểu nền dùng chung cho mọi trang: reset, body, liên kết, focus.
+ * </summary>
+ */
+
+/* #region [Base] */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--text);font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:15px;line-height:1.6;transition:background .25s,color .25s}
+a{color:inherit}
+img{max-width:100%;-webkit-user-drag:none}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* #endregion */

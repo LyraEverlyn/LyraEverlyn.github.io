@@ -1,0 +1,13 @@
+/**
+ * <summary>
+ * [Links] Thẻ liên kết mạng xã hội và email. Màu logo là màu thương hiệu, đặt trong HTML.
+ * </summary>
+ */
+
+/* #region [Links] */
+.lk{display:flex;align-items:center;gap:14px;padding:16px 18px;text-decoration:none;transition:transform .12s}
+.lk:hover{transform:translateY(-3px)}
+.lk .lo{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--on-accent);font-size:22px;flex-shrink:0}
+.lk b{display:block;font-size:16px}
+.lk span{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+/* #endregion */

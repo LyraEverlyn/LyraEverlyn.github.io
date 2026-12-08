@@ -1,0 +1,16 @@
+/**
+ * <summary>
+ * [NameMeaning] Phần ý nghĩa cái tên: thẻ Lyra, thẻ Everlyn, thẻ ghép và ghi chú cách viết.
+ * </summary>
+ */
+
+/* #region [NameMeaning] */
+.mc{padding:24px;display:grid;gap:10px;align-content:start;border-top-width:8px}
+.mc h3{margin:0;font-size:26px;font-weight:800;display:flex;align-items:center;gap:10px}
+.mc h3 i{font-size:20px}
+.mc p{margin:0;color:var(--muted)}
+.together{grid-column:1/-1;padding:26px 28px;background:var(--lav-s);display:flex;gap:18px;align-items:flex-start}
+.together i{font-size:26px;color:var(--gold);margin-top:4px}
+.together p{margin:0;font-size:17px}
+.note{display:flex;gap:12px;align-items:center;margin-top:16px;padding:12px 16px;border-radius:14px;background:var(--gold-s);color:var(--gold-t);font-size:14px;font-weight:600}
+/* #endregion */

@@ -1,0 +1,39 @@
+/**
+ * <summary>
+ * [Hero] Phần mở đầu của index.html: sao nhấp nháy, avatar có khung, tên, ảnh bìa.
+ * </summary>
+ */
+
+/* #region [Stars] */
+.hero{background:var(--hero);position:relative;overflow:hidden}
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--star);animation:tw 3.2s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.stars i{animation:none}}
+/* #endregion */
+
+/* #region [Avatar] */
+.who{display:flex;align-items:center;gap:16px}
+.avatar{position:relative;width:112px;height:112px;flex-shrink:0}
+.avatar .face{position:absolute;inset:13px;border-radius:16px;object-fit:cover;width:calc(100% - 26px);height:calc(100% - 26px);display:block}
+.avatar .frame{position:absolute;inset:0;width:100%;height:100%}
+.hello{display:inline-flex;align-items:center;gap:8px;padding:4px 14px;border-radius:999px;background:var(--surface);font-size:14px;font-weight:700;color:var(--lav-t)}
+/* #endregion */
+
+/* #region [Title] */
+.hero h1{margin:18px 0 0;font-size:54px;line-height:1.08;font-weight:800;letter-spacing:-.03em}
+.hero h1 .r{color:var(--lav);position:relative}
+.hero h1 .r::after{content:"\2726";position:absolute;top:-.35em;right:-.35em;font-size:.32em;color:var(--gold)}
+.tag{margin:8px 0 0;font-size:17px;font-style:italic;color:var(--muted)}
+.sub{margin:14px 0 0;font-size:18px;max-width:32em}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+@media (max-width:900px){.hero h1{font-size:40px}}
+/* #endregion */
+
+/* #region [Artwork] */
+.art{margin:0;position:relative;transform:rotate(1.5deg)}
+.art.card{padding:8px}
+.art img,.art canvas{display:block;width:100%;height:auto;border-radius:18px}
+.art figcaption{position:absolute;left:22px;bottom:22px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--overlay);color:var(--on-overlay);font-size:13px;font-weight:700;backdrop-filter:blur(4px)}
+.art figcaption i{color:var(--gold)}
+/* #endregion */

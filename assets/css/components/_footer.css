@@ -1,0 +1,12 @@
+/**
+ * <summary>
+ * [Footer] Chân trang.
+ * </summary>
+ */
+
+/* #region [Footer] */
+.foot{max-width:1120px;margin:76px auto 0;padding:30px 28px 44px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.foot span:first-child{margin-right:auto}
+.foot i{color:var(--gold)}
+@media (max-width:900px){.foot{padding:28px 16px 40px}}
+/* #endregion */

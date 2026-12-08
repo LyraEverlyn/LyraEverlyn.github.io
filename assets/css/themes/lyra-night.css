@@ -1,0 +1,40 @@
+/**
+ * <summary>
+ * [Theme] Lyra Night – theme gốc. Định nghĩa MỌI biến màu cho chế độ sáng (:root) và tối (.dark).
+ * Theme khác chỉ cần tạo file mới trong themes/, nạp SAU file này và ghi đè các biến màu cần đổi.
+ * </summary>
+ */
+
+/* #region [Light] Chế độ sáng */
+:root{
+  /* nền và chữ */
+  --page:#F4F2FD; --surface:#FFFFFF; --row:#F0EDFC; --bc:#FFFFFF; --shadow:0 5px 0 #DCD6F3;
+  --text:#24224F; --muted:#5F5B8C; --line:#E2DDF5;
+  /* màu nhấn */
+  --lav:#7C6CE0; --lav-s:#ECE8FF; --lav-t:#4A3CB3;
+  --sky:#3E6BDB; --sky-s:#E2EBFF; --sky-t:#23459E;
+  --gold:#FFC94D; --gold-d:#D9981C; --gold-s:#FFF3D1; --gold-t:#6B4700;
+  --meadow:#7BC96F;
+  /* nút */
+  --on-gold:#4A3200; --gold-ic:#C98A12;
+  --btn-lav:#8E80F0; --btn-lav-d:#5A4BC4; --on-accent:#FFFFFF;
+  /* hero */
+  --hero:linear-gradient(160deg,#E9E5FF 0%,#DCE6FF 55%,#FFF1DA 100%);
+  --star:rgba(124,108,224,.35);
+  /* lớp phủ: chú thích ảnh, thông báo */
+  --overlay:rgba(14,16,51,.72); --toast-bg:#171A45; --on-overlay:#FFFFFF;
+  --drop:rgba(0,0,0,.12); --drop-soft:rgba(0,0,0,.1); --toast-shadow:rgba(0,0,0,.25);
+}
+/* #endregion */
+
+/* #region [Dark] Chế độ tối */
+.dark{
+  --page:#0E1033; --surface:#171A45; --row:#1E2255; --bc:#2A2F6E; --shadow:0 5px 0 #070822;
+  --text:#EEF0FF; --muted:#A8ACD9; --line:#262B62;
+  --lav:#B6AAFF; --lav-s:rgba(182,170,255,.14); --lav-t:#CFC7FF;
+  --sky:#8FB2FF; --sky-s:rgba(143,178,255,.14); --sky-t:#AFC8FF;
+  --gold:#FFC94D; --gold-d:#B97E0C; --gold-s:rgba(255,201,77,.14); --gold-t:#FFD983;
+  --hero:radial-gradient(800px 420px at 85% 10%,rgba(190,140,255,.22),transparent 65%),radial-gradient(600px 400px at 10% 90%,rgba(80,120,255,.18),transparent 70%),#111441;
+  --star:rgba(255,255,255,.8);
+}
+/* #endregion */

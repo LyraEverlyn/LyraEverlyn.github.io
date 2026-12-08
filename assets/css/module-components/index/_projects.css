@@ -1,0 +1,16 @@
+/**
+ * <summary>
+ * [Projects] Thẻ dự án (MockviewAI).
+ * </summary>
+ */
+
+/* #region [Projects] */
+.proj{padding:26px 28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start}
+.proj .big{width:76px;height:76px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:34px}
+.proj h3{margin:8px 0 6px;font-size:24px;font-weight:800}
+.proj p{margin:0;color:var(--muted);max-width:62em}
+.proj .acts{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.ptags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.ptags li{padding:4px 12px;border-radius:999px;background:var(--row);font-size:13px;font-weight:700}
+@media (max-width:480px){.proj{grid-template-columns:1fr}}
+/* #endregion */
