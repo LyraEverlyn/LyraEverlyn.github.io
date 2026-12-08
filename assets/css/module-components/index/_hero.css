@@ -47,7 +47,7 @@
 .hero h1 .r{color:var(--lav);position:relative}
 .hero h1 .r::after{content:"\2726";position:absolute;top:-.05em;right:-.15em;font-size:.32em;color:var(--gold)}
 .tag{margin:8px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-size:25px;font-weight:500;font-style:italic;color:var(--muted)}
-.sub{margin:14px 0 0;font-family:'Quicksand',sans-serif;font-size:18px;font-weight:500;max-width:32em;text-wrap:balance}
+.sub{margin:14px 0 0;font-size:18px;max-width:32em;text-wrap:balance}
 .sub strong{font-weight:700}
 @media (max-width:900px){.hero h1{font-size:68px}.tag{font-size:21px}}
 /* #endregion */

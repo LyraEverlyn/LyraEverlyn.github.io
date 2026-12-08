@@ -7,7 +7,9 @@
 /* #region [Base] */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--page);color:var(--text);font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:15px;line-height:1.6;transition:background .25s,color .25s}
+body{margin:0;background:var(--page);color:var(--text);font-family:'Lora',Georgia,serif;font-size:15.5px;line-height:1.6;transition:background .25s,color .25s}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif}
+b,strong{font-weight:700}
 a{color:inherit}
 img{max-width:100%;-webkit-user-drag:none}
 :focus-visible{outline:3px solid var(--sky);outline-offset:3px}

@@ -8,7 +8,7 @@
 .sec{max-width:1120px;margin:0 auto;padding:76px 28px 0}
 .sec-h{display:grid;gap:6px;max-width:680px;margin-bottom:26px}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--lav)}
-.sec-h h2{margin:0;font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.sec-h h2{margin:0;font-size:32px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
 .sec-h p{margin:0;color:var(--muted);font-size:16px}
 @media (max-width:900px){.sec{padding:60px 16px 0}}
 /* #endregion */

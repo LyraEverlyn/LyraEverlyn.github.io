@@ -5,7 +5,7 @@
  */
 
 /* #region [Button] */
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px 0 6px;border:none;border-radius:999px;font:700 16px 'Be Vietnam Pro',sans-serif;white-space:nowrap;text-decoration:none;cursor:pointer;transition:transform .12s}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px 0 6px;border:none;border-radius:999px;font:700 16px 'Lora',Georgia,serif;white-space:nowrap;text-decoration:none;cursor:pointer;transition:transform .12s}
 .btn:active{transform:translateY(2px)}
 .btn .ic{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;font-size:17px}
 .btn-gold{background:var(--gold);color:var(--on-gold);box-shadow:0 3px 0 var(--gold-d)}
@@ -15,7 +15,7 @@
 /* #endregion */
 
 /* #region [Chip] */
-.chip{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:none;border-radius:999px;font:700 14px 'Be Vietnam Pro',sans-serif;text-decoration:none;background:var(--lav-s);color:var(--lav-t);cursor:pointer}
+.chip{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:none;border-radius:999px;font:700 14px 'Lora',Georgia,serif;text-decoration:none;background:var(--lav-s);color:var(--lav-t);cursor:pointer}
 @media (max-width:480px){.acts-nav .chip{padding:0 12px}}
 /* #endregion */
 

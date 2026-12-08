@@ -58,7 +58,7 @@
   function drawWatermark(ctx, w, h, scale){
     var fs = Math.max(9, Math.round(Math.min(w, h) / 14));
     ctx.save();
-    ctx.font = '700 ' + fs + 'px "Be Vietnam Pro", system-ui, sans-serif';
+    ctx.font = '700 ' + fs + 'px "Lora", Georgia, serif';
     ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
     ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 3 * scale;
     ctx.fillStyle = 'rgba(255,255,255,.72)';
@@ -66,7 +66,7 @@
     if (w > 400) { /* faint diagonal mark across larger images */
       ctx.translate(w / 2, h / 2); ctx.rotate(-Math.PI / 9);
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.font = '800 ' + (fs * 2.2) + 'px "Be Vietnam Pro", system-ui, sans-serif';
+      ctx.font = '800 ' + (fs * 2.2) + 'px "Lora", Georgia, serif';
       ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(255,255,255,.16)';
       ctx.fillText(WATERMARK, 0, 0);
     }
