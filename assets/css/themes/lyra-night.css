@@ -27,6 +27,9 @@
   --cst-tri:rgba(74,60,179,.35); --cst-near:rgba(62,107,219,.5); --cst-near-star:#3E4FB8; --cst-name:#3E6BDB; --cst-neb:rgba(143,178,255,.35);
   /* nền sau ảnh phần ý nghĩa tên: đĩa trời đêm để nét sáng của ảnh nổi trên nền sáng */
   --nm-fig:radial-gradient(closest-side,#1B1F5A 0%,#1B1F5A 45%,rgba(27,31,90,0) 100%);
+  /* khối "Lyra + Everlyn =": luôn là trời đêm ở cả hai chế độ */
+  --eq-bg:radial-gradient(600px 220px at 50% 50%,rgba(120,150,255,.22),transparent 70%),linear-gradient(160deg,#1E2160,#111441);
+  --eq-line:#2A2F6E; --eq-text:#EEF0FF; --eq-muted:#A8ACD9; --eq-r:#B6AAFF;
   /* lớp phủ: chú thích ảnh, thông báo */
   --overlay:rgba(14,16,51,.72); --toast-bg:#171A45; --on-overlay:#FFFFFF;
   --drop:rgba(0,0,0,.12); --drop-soft:rgba(0,0,0,.1); --toast-shadow:rgba(0,0,0,.25);
