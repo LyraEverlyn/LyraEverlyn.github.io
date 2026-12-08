@@ -41,6 +41,8 @@
   --ex-lamp:linear-gradient(180deg,#4A4F7A,#23284F); --ex-lamp-rod:#3A3F66; --ex-lamp-light:#FFF4D6;
   --ex-initial:#C98A12;
   /* lớp phủ: chú thích ảnh, thông báo */
+  --br-bar:#FFFFFF; --br-url:#F0EDFC; --br-line:#E2DDF5; --br-drop:rgba(60,50,140,.18); --br-dot-1:#FF6B6B; --br-dot-2:#FFC94D; --br-dot-3:#6BCB77; --br-lock:#2E9B5F;
+
   --overlay:rgba(14,16,51,.72); --toast-bg:#171A45; --on-overlay:#FFFFFF;
   --drop:rgba(0,0,0,.12); --drop-soft:rgba(0,0,0,.1); --toast-shadow:rgba(0,0,0,.25);
 }
@@ -64,6 +66,7 @@
   --leg-l-ray:rgba(90,140,255,.75); --leg-l-ray-2:rgba(220,236,255,.95); --leg-l-core:#FFFFFF; --leg-l-glow:rgba(110,150,255,.4);
   --leg-g-line:#FFD36B; --leg-g-s0:#FFFBE6; --leg-g-s1:#FFD36B; --leg-g-s2:#F2A516;
   --ex-spot:rgba(255,236,190,.26); --ex-pool:rgba(255,226,160,.16); --ex-shadow:rgba(0,0,0,.6); --ex-initial:#FFC94D;
+  --br-bar:#1E2255; --br-url:#141742; --br-line:#2A2F6E; --br-drop:rgba(0,0,0,.45); --br-lock:#7BD99A;
   --leg-l-line:#C4D2FF; --leg-l-s0:#FFFFFF; --leg-l-s1:#DDE6FF; --leg-l-s2:#A9B8F0;
 }
 /* #endregion */
