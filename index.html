@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
+<!--
+  <summary>
+  Trang tiếng Anh của Lyra Everlyn. CSS: /assets/css/index.css, JS: /assets/js/index.js, /assets/js/_protect.js.
+  Khi sửa nội dung, sửa cả trang còn lại và llms.txt, profile.json nếu là thông tin chính.
+  </summary>
+-->
+<!-- #region [SEO] meta, Open Graph, hreflang -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="f25-FCM2yHXSvXPGrVQ-L9m5V9OKDcjhz9TIOFTqoZc" />
@@ -36,7 +43,9 @@
 <meta name="twitter:image" content="https://lyraeverlyn.github.io/og.jpg">
 <link rel="icon" href="/assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<!-- #endregion -->
 
+<!-- #region [JSON-LD] dữ liệu có cấu trúc cho Google và AI -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -147,14 +156,18 @@
   ]
 }
 </script>
+<!-- #endregion -->
 
+<!-- #region [Styles] -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="/assets/css/index.css">
+<!-- #endregion -->
 </head>
 <body>
+<!-- #region [Nav] -->
 <header class="pnav"><nav aria-label="Main navigation">
   <a href="/" class="brand" aria-label="Lyra Everlyn home"><i class="fa-solid fa-star" aria-hidden="true"></i>Lyra<b>Everlyn</b></a>
   <div class="anchors">
@@ -169,9 +182,10 @@
     <button type="button" class="chip" id="themeBtn" aria-label="Toggle dark mode"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
   </div>
 </nav></header>
+<!-- #endregion -->
 
 <main id="top">
-  <!-- HERO -->
+  <!-- #region [Hero] -->
   <section class="hero" aria-labelledby="hero-t">
     <div class="stars" id="stars" aria-hidden="true"></div>
     <div class="hero-in">
@@ -194,8 +208,9 @@
       </figure>
     </div>
   </section>
+  <!-- #endregion -->
 
-  <!-- ABOUT -->
+  <!-- #region [About] -->
   <section class="sec" id="about" aria-labelledby="about-t">
     <div class="sec-h"><span class="eyebrow"><i class="fa-solid fa-user-astronaut" aria-hidden="true"></i>About me</span>
       <h2 id="about-t">Who is Lyra Everlyn?</h2></div>
@@ -214,8 +229,9 @@
       </div>
     </div>
   </section>
+  <!-- #endregion -->
 
-  <!-- NAME -->
+  <!-- #region [Name] -->
   <section class="sec" id="name" aria-labelledby="name-t">
     <div class="sec-h"><span class="eyebrow"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>The name</span>
       <h2 id="name-t">The meaning behind the name</h2>
@@ -236,8 +252,9 @@
     </div>
     <p class="note"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>It's <strong>Everlyn</strong>, with an r, not Evelyn. That one letter makes all the difference.</p>
   </section>
+  <!-- #endregion -->
 
-  <!-- ACHIEVEMENTS -->
+  <!-- #region [Achievements] -->
   <section class="sec" id="achievements" aria-labelledby="ach-t">
     <div class="sec-h"><span class="eyebrow"><i class="fa-solid fa-trophy" aria-hidden="true"></i>Achievements</span>
       <h2 id="ach-t">Mini World achievements</h2></div>
@@ -277,8 +294,9 @@
       </ul>
     </div>
   </section>
+  <!-- #endregion -->
 
-  <!-- PROJECTS -->
+  <!-- #region [Projects] -->
   <section class="sec" id="projects" aria-labelledby="proj-t">
     <div class="sec-h"><span class="eyebrow"><i class="fa-solid fa-rocket" aria-hidden="true"></i>Projects</span>
       <h2 id="proj-t">Projects by Lyra Everlyn</h2></div>
@@ -293,8 +311,9 @@
       </div>
     </article>
   </section>
+  <!-- #endregion -->
 
-  <!-- FIND ME -->
+  <!-- #region [Links] -->
   <section class="sec" id="find-me" aria-labelledby="find-t">
     <div class="sec-h"><span class="eyebrow"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i>Find me</span>
       <h2 id="find-t">Find Lyra Everlyn online</h2></div>
@@ -306,14 +325,19 @@
       <a class="card lk wide" href="mailto:lyraeverlyn@protonmail.com"><span class="lo" style="background:#6D4AFF"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span><div><b>Email</b><span>lyraeverlyn@protonmail.com</span></div></a>
     </div>
   </section>
+  <!-- #endregion -->
 </main>
 
+<!-- #region [Footer] -->
 <footer class="foot">
   <span>© 2026 Lyra Everlyn. All rights reserved. Images and text may not be copied or reused without permission.</span>
   <span><i class="fa-solid fa-star" aria-hidden="true"></i> Like the stars of Lyra, always shining.</span>
 </footer>
+<!-- #endregion -->
 
+<!-- #region [Scripts] -->
 <script src="/assets/js/index.js" defer></script>
 <script src="/assets/js/_protect.js" defer></script>
+<!-- #endregion -->
 </body>
 </html>

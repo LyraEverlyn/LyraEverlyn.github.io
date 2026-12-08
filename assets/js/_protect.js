@@ -1,16 +1,19 @@
-/* Image protection for Lyra Everlyn's own pictures (avatar, hero artwork).
- * - Protected images are stored AES-GCM encrypted (assets/img/protected/*.bin)
- *   and are only decrypted in memory and drawn on a <canvas>, so there is no
- *   image URL to open or "Save image as…".
- * - Right-click, drag, long-press and save/print shortcuts are blocked on
- *   protected areas and a warning is shown.
- * - Protected images are blurred while the page is hidden or loses focus.
- * Honest limits: the key has to reach the browser, and no web page can block
- * screenshots or screen recording. These are deterrents, not DRM.
- * © Lyra Everlyn. All rights reserved.
+/**
+ * <summary>
+ * [Protect] Bảo vệ ảnh của Lyra Everlyn (avatar, ảnh bìa), dùng kèm index.html.
+ * - Ảnh lưu dạng mã hóa AES-GCM (assets/img/protected/*.bin), chỉ giải mã trong
+ *   bộ nhớ và vẽ lên canvas kèm watermark, nên không có link ảnh để tải.
+ * - Chặn chuột phải, kéo, giữ lâu, phím lưu/in trên vùng ảnh và hiện cảnh báo.
+ * - Làm mờ ảnh khi trang bị ẩn hoặc mất focus.
+ * Giới hạn: khóa phải gửi xuống trình duyệt; không trang web nào chặn được
+ * chụp hay quay màn hình. Đây là lớp răn đe, không phải DRM.
+ * © Lyra Everlyn. Code theo giấy phép MIT; ảnh bảo lưu mọi quyền.
+ * </summary>
  */
 (function(){
   'use strict';
+  //#region [Config]
+  /** <summary>Khóa AES-256 (base64). tools/encrypt_image.py đọc khóa từ dòng này.</summary> */
   var IMG_KEY = 'yMJEFeQ49yCKQHI9JOlNnfmzCooddM+robz95g1wfSI=';
   var WATERMARK = '© Lyra Everlyn';
   var b = document.body, vi = document.documentElement.lang === 'vi';
@@ -18,8 +21,11 @@
     ? 'Hình ảnh của Lyra Everlyn được bảo vệ bản quyền. Vui lòng không sao chép.'
     : 'Images of Lyra Everlyn are copyrighted. Please do not copy them.';
 
-  /* ---- toast ---- */
+  //#endregion
+
+  //#region [Toast]
   var toast, toastTimer;
+  /** <summary>Hiện thông báo bản quyền và phát sự kiện "lyra:copy-attempt".</summary> */
   function warn(){
     if(!toast){
       toast = document.createElement('div');
@@ -33,12 +39,22 @@
     try { document.dispatchEvent(new CustomEvent('lyra:copy-attempt')); } catch(e){}
   }
 
-  /* ---- decrypt + draw ---- */
+  //#endregion
+
+  //#region [Decrypt]
+  /** <summary>Chuyển chuỗi base64 thành mảng byte.</summary> */
   function b64(s){ var r = atob(s), u = new Uint8Array(r.length); for(var i=0;i<r.length;i++) u[i]=r.charCodeAt(i); return u; }
   var keyP = (window.crypto && crypto.subtle)
     ? crypto.subtle.importKey('raw', b64(IMG_KEY), 'AES-GCM', false, ['decrypt'])
     : Promise.reject(new Error('WebCrypto unavailable'));
 
+  /**
+   * <summary>Vẽ watermark "© Lyra Everlyn" ở góc và chéo giữa ảnh lớn.</summary>
+   * <param name="ctx">Context 2D của canvas.</param>
+   * <param name="w">Chiều rộng canvas (px).</param>
+   * <param name="h">Chiều cao canvas (px).</param>
+   * <param name="scale">Tỉ lệ điểm ảnh của màn hình.</param>
+   */
   function drawWatermark(ctx, w, h, scale){
     var fs = Math.max(9, Math.round(Math.min(w, h) / 14));
     ctx.save();
@@ -57,6 +73,10 @@
     ctx.restore();
   }
 
+  /**
+   * <summary>Tải file .bin, giải mã, vẽ ảnh kiểu cover lên canvas rồi thêm watermark.</summary>
+   * <param name="cv">Canvas có data-protected và data-src.</param>
+   */
   function render(cv){
     var src = cv.getAttribute('data-src');
     Promise.all([keyP, fetch(src).then(function(r){ if(!r.ok) throw new Error(r.status); return r.arrayBuffer(); })])
@@ -82,7 +102,10 @@
   }
   Array.prototype.forEach.call(document.querySelectorAll('canvas[data-protected]'), render);
 
-  /* ---- block copy gestures on protected areas ---- */
+  //#endregion
+
+  //#region [Guard]
+  /** <summary>Kiểm tra phần tử có nằm trong vùng ảnh được bảo vệ không.</summary> */
   function inProtected(t){ return t && t.closest && t.closest('.protect, img, canvas'); }
   document.addEventListener('contextmenu', function(e){ if(inProtected(e.target)){ e.preventDefault(); warn(); } });
   document.addEventListener('dragstart', function(e){ if(inProtected(e.target)){ e.preventDefault(); warn(); } });
@@ -108,11 +131,15 @@
     }
   });
 
-  /* ---- blur protected images when the page is not in focus ---- */
+  //#endregion
+
+  //#region [Shield]
+  /** <summary>Làm mờ (true) hoặc hiện lại (false) các ảnh được bảo vệ.</summary> */
   function shield(on){ b.classList.toggle('shield', on); }
   window.addEventListener('blur', function(){ shield(true); });
   window.addEventListener('focus', function(){ shield(false); });
   document.addEventListener('visibilitychange', function(){ shield(document.hidden); });
   window.addEventListener('beforeprint', function(){ shield(true); });
   window.addEventListener('afterprint', function(){ shield(false); });
+  //#endregion
 })();

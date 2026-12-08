@@ -1,4 +1,11 @@
-/* ===== Palette "Lyra Night" – taken from the starry-meadow artwork ===== */
+/**
+ * <summary>
+ * Giao diện cho index.html (trang EN "/" và trang VI "/vi/").
+ * © Lyra Everlyn. Code theo giấy phép MIT.
+ * </summary>
+ */
+
+/* #region [Theme] Bảng màu "Lyra Night" cho chế độ sáng và tối */
 :root{
   --page:#F4F2FD; --surface:#FFFFFF; --row:#F0EDFC; --bc:#FFFFFF; --shadow:0 5px 0 #DCD6F3;
   --text:#24224F; --muted:#5F5B8C; --line:#E2DDF5;
@@ -18,6 +25,9 @@
   --hero:radial-gradient(800px 420px at 85% 10%,rgba(190,140,255,.22),transparent 65%),radial-gradient(600px 400px at 10% 90%,rgba(80,120,255,.18),transparent 70%),#111441;
   --star:rgba(255,255,255,.8);
 }
+/* #endregion */
+
+/* #region [Base] Kiểu nền: body, liên kết, thẻ card, nút, chip */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--page);color:var(--text);font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:15px;line-height:1.6;transition:background .25s,color .25s}
@@ -32,16 +42,18 @@ img{max-width:100%}
 .btn-lav{background:#8E80F0;color:#fff;box-shadow:0 3px 0 #5A4BC4}.btn-lav .ic{background:#5A4BC4;color:#fff}
 .chip{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:none;border-radius:999px;font:700 14px 'Be Vietnam Pro',sans-serif;text-decoration:none;background:var(--lav-s);color:var(--lav-t);cursor:pointer}
 :focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+/* #endregion */
 
-/* nav */
+/* #region [Nav] Thanh điều hướng dính trên cùng */
 .pnav{background:color-mix(in srgb,var(--page) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 .pnav nav{max-width:1120px;margin:0 auto;padding:0 28px;min-height:64px;display:flex;align-items:center;gap:24px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.02em}
 .brand i{color:var(--gold)} .brand b{color:var(--lav)}
 .anchors{display:flex;gap:22px;font-weight:600;font-size:14px}.anchors a{color:var(--muted);text-decoration:none}.anchors a:hover{color:var(--text)}
 .acts-nav{margin-left:auto;display:flex;gap:8px}
+/* #endregion */
 
-/* hero */
+/* #region [Hero] Phần mở đầu: avatar, tên, ảnh bìa, sao nhấp nháy */
 .hero{background:var(--hero);position:relative;overflow:hidden}
 .stars{position:absolute;inset:0;pointer-events:none}
 .stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--star);animation:tw 3.2s ease-in-out infinite}
@@ -63,15 +75,17 @@ img{max-width:100%}
 .art.card{padding:8px}
 .art figcaption{position:absolute;left:22px;bottom:22px;display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(14,16,51,.72);color:#fff;font-size:13px;font-weight:700;backdrop-filter:blur(4px)}
 .art figcaption i{color:var(--gold)}
+/* #endregion */
 
-/* sections */
+/* #region [Section] Khung chung cho mỗi phần */
 .sec{max-width:1120px;margin:0 auto;padding:76px 28px 0}
 .sec-h{display:grid;gap:6px;max-width:680px;margin-bottom:26px}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--lav)}
 .sec-h h2{margin:0;font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
 .sec-h p{margin:0;color:var(--muted);font-size:16px}
+/* #endregion */
 
-/* about */
+/* #region [About] Phần "Về mình" */
 .about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
 .about .intro{padding:28px}
 .about .intro p{margin:0 0 12px;font-size:17px}
@@ -82,8 +96,9 @@ img{max-width:100%}
 .fact .fi{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
 .fact small{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .fact b{font-size:15px}
+/* #endregion */
 
-/* meaning */
+/* #region [Name] Phần ý nghĩa cái tên */
 .meaning{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .mc{padding:24px;display:grid;gap:10px;align-content:start;border-top-width:8px}
 .mc h3{margin:0;font-size:26px;font-weight:800;display:flex;align-items:center;gap:10px}
@@ -94,8 +109,9 @@ img{max-width:100%}
 .together i{font-size:26px;color:var(--gold);margin-top:4px}
 .together p{margin:0;font-size:17px}
 .note{display:flex;gap:12px;align-items:center;margin-top:16px;padding:12px 16px;border-radius:14px;background:var(--gold-s);color:var(--gold-t);font-size:14px;font-weight:600}
+/* #endregion */
 
-/* achievements */
+/* #region [Achievements] Thành tích, huy chương, huy hiệu */
 .awards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .award{padding:24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}
 .award .big{width:76px;height:76px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:36px}
@@ -117,7 +133,9 @@ img{max-width:100%}
 .tier{display:inline-flex;align-items:center;gap:5px;padding:1px 9px;border-radius:999px;font-size:11px;font-weight:800;background:var(--sky-s);color:var(--sky-t)}
 .tier.max{background:var(--lav-s);color:var(--lav-t)}
 .bgrid time{font-size:12px;color:var(--muted);font-weight:600}
+/* #endregion */
 
+/* #region [Projects] Thẻ dự án */
 .proj{padding:26px 28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start}
 .proj .big{width:76px;height:76px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:34px}
 .proj h3{margin:8px 0 6px;font-size:24px;font-weight:800}
@@ -125,19 +143,24 @@ img{max-width:100%}
 .proj .acts{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
 .ptags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
 .ptags li{padding:4px 12px;border-radius:999px;background:var(--row);font-size:13px;font-weight:700}
+/* #endregion */
 
-/* links */
+/* #region [Links] Các liên kết mạng xã hội */
 .links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .lk{display:flex;align-items:center;gap:14px;padding:16px 18px;text-decoration:none;transition:transform .12s}
 .lk:hover{transform:translateY(-3px)}
 .lk .lo{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;flex-shrink:0}
 .lk.wide{grid-column:span 2}
 .lk b{display:block;font-size:16px}.lk span{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+/* #endregion */
 
+/* #region [Footer] Chân trang */
 .foot{max-width:1120px;margin:76px auto 0;padding:30px 28px 44px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
 .foot span:first-child{margin-right:auto}
 .foot i{color:var(--gold)}
+/* #endregion */
 
+/* #region [Responsive] Điều chỉnh cho máy tính bảng, điện thoại, giảm chuyển động */
 @media (max-width:900px){
  .pnav nav{padding:0 16px}.anchors{display:none}
  .hero-in{grid-template-columns:1fr;padding:36px 16px 52px;gap:32px}
@@ -150,12 +173,14 @@ img{max-width:100%}
 }
 @media (max-width:480px){.proj{grid-template-columns:1fr}.bgrid{grid-template-columns:1fr}.acts-nav .chip{padding:0 12px}.brand{font-size:18px}.lk.wide{grid-column:auto}.links{grid-template-columns:1fr}.award{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.stars i{animation:none}html{scroll-behavior:auto}}
+/* #endregion */
 
-/* lang link + avatar canvas */
+/* #region [Lang] Nút đổi ngôn ngữ (link) và canvas avatar */
 a.chip{color:var(--lav-t)}
 .avatar canvas.face{display:block}
+/* #endregion */
 
-/* ===== Image protection (see assets/js/_protect.js) ===== */
+/* #region [Protect] Bảo vệ ảnh, xem assets/js/_protect.js */
 .protect{position:relative;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .protect canvas,.protect img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;pointer-events:auto}
 .protect canvas{background:linear-gradient(135deg,var(--lav-s),var(--sky-s));opacity:0;transition:opacity .4s,filter .25s}
@@ -168,3 +193,4 @@ img{-webkit-user-drag:none}
 .p-toast{position:fixed;left:50%;bottom:24px;z-index:50;max-width:min(92vw,460px);transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 18px;border-radius:14px;background:#171A45;color:#fff;font-size:14px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:opacity .2s,transform .2s}
 .p-toast.show{opacity:1;transform:translate(-50%,0)}
 @media print{.protect canvas{visibility:hidden}}
+/* #endregion */
