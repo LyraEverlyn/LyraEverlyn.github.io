@@ -1,0 +1,29 @@
+/**
+ * <summary>
+ * [About] Phần "Về mình": thẻ hồ sơ (avatar, lời chào, thông tin nhanh, nút) và đoạn giới thiệu.
+ * </summary>
+ */
+
+/* #region [About] */
+.about .intro{padding:28px}
+.about .intro p{margin:0 0 12px;font-size:17px}
+.about .intro p:last-child{margin:0}
+.facts{padding:12px 24px;display:grid;align-content:start}
+.fact{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:2px dashed var(--line)}
+.fact:last-child{border-bottom:none}
+.fact .fi{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.fact small{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.fact b{font-size:15px}
+/* #endregion */
+
+/* #region [Profile] Avatar có khung, lời chào, tên và hai nút trong thẻ hồ sơ */
+.pf{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 0 18px;border-bottom:2px dashed var(--line)}
+.avatar{position:relative;width:190px;aspect-ratio:480/526;flex-shrink:0}
+.avatar .face{position:absolute;left:9.2%;top:12.2%;width:81.6%;height:71.2%;border-radius:20px;display:block}
+.avatar .frame{position:absolute;inset:0;width:100%;height:100%}
+.hello{display:inline-flex;align-items:center;gap:8px;padding:4px 14px;border-radius:999px;background:var(--row);font-size:14px;font-weight:700;color:var(--lav-t)}
+.pf .nm{margin:0;font-family:'Great Vibes',cursive;font-style:normal;font-size:46px;line-height:1.1}
+.pf .nm .r{color:var(--lav)}
+.facts .acts{display:flex;flex-wrap:wrap;gap:12px;padding:16px 0 12px}
+.facts .acts .btn{flex:1 1 140px}
+/* #endregion */

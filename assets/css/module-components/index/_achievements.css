@@ -1,0 +1,111 @@
+/**
+ * <summary>
+ * [Achievements] Thẻ thành tích Mini World phong cách huyền thoại: nền trong suốt, hào quang tia sáng; Giải Nhất là mặt trời, Người sành sỏi là trăng lưỡi liềm (SVG nét mảnh, quỹ đạo, sao),
+ * hào quang quanh biểu tượng, sao lấp lánh bay lên. Màu lấy từ biến --leg-* trong theme.
+ * Người dùng bật "giảm chuyển động" sẽ thấy bản tĩnh.
+ * </summary>
+ */
+
+/* #region [Award] Thẻ nền trong suốt */
+.award{--ray:var(--leg-g-ray);--ray-2:var(--leg-g-ray-2);--core:var(--leg-g-core);--glow:var(--leg-g-glow);--ink:var(--leg-g-ink);--line:var(--leg-g-line);--s0:var(--leg-g-s0);--s1:var(--leg-g-s1);--s2:var(--leg-g-s2)}
+.award.lav{--ray:var(--leg-l-ray);--ray-2:var(--leg-l-ray-2);--core:var(--leg-l-core);--glow:var(--leg-l-glow);--ink:var(--leg-l-ink);--line:var(--leg-l-line);--s0:var(--leg-l-s0);--s1:var(--leg-l-s1);--s2:var(--leg-l-s2)}
+.award{overflow-x:clip;position:relative;display:grid;grid-template-rows:auto 1fr;justify-items:center;text-align:center;gap:10px;padding:0 20px 20px;transition:transform .25s ease-out;will-change:transform}
+/* #endregion */
+
+/* #region [Aura] Hào quang tia sáng tỏa sau biểu tượng */
+.emb{position:relative;width:300px;height:250px;display:grid;place-items:center}
+.emb .aura{position:absolute;left:50%;top:50%;width:400px;height:400px;margin:-200px 0 0 -200px;pointer-events:none;-webkit-mask:radial-gradient(circle,#000 8%,rgba(0,0,0,.6) 30%,transparent 68%);mask:radial-gradient(circle,#000 8%,rgba(0,0,0,.6) 30%,transparent 68%)}
+.emb .aura::before,.emb .aura::after{content:"";position:absolute;inset:0;border-radius:50%}
+.emb .aura::before{background:conic-gradient(from 0deg,transparent 0deg,transparent 0.7deg,var(--ray) 2.6deg,transparent 4.6deg,transparent 20.0deg,var(--ray) 21.7deg,transparent 23.4deg,transparent 34.5deg,var(--ray) 37.1deg,transparent 39.7deg,transparent 46.5deg,var(--ray) 49.6deg,transparent 52.6deg,transparent 63.0deg,var(--ray) 65.8deg,transparent 68.6deg,transparent 80.6deg,var(--ray) 82.4deg,transparent 84.2deg,transparent 97.7deg,var(--ray) 101.7deg,transparent 105.6deg,transparent 113.4deg,var(--ray) 115.6deg,transparent 117.7deg,transparent 131.7deg,var(--ray) 136.0deg,transparent 140.4deg,transparent 149.3deg,var(--ray) 152.0deg,transparent 154.7deg,transparent 170.0deg,var(--ray) 171.6deg,transparent 173.3deg,transparent 184.7deg,var(--ray) 187.0deg,transparent 189.4deg,transparent 195.7deg,var(--ray) 197.5deg,transparent 199.4deg,transparent 211.3deg,var(--ray) 215.3deg,transparent 219.2deg,transparent 227.3deg,var(--ray) 230.6deg,transparent 233.8deg,transparent 248.1deg,var(--ray) 250.7deg,transparent 253.3deg,transparent 264.6deg,var(--ray) 266.3deg,transparent 268.0deg,transparent 276.6deg,var(--ray) 278.7deg,transparent 280.8deg,transparent 297.3deg,var(--ray) 300.1deg,transparent 302.9deg,transparent 310.2deg,var(--ray) 313.5deg,transparent 316.7deg,transparent 328.6deg,var(--ray) 331.0deg,transparent 333.4deg,transparent 346.5deg,var(--ray) 350.1deg,transparent 353.7deg,transparent 360deg);filter:blur(2px);animation:awSpin 60s linear infinite}
+.emb .aura::after{background:conic-gradient(from 0deg,transparent 0deg,transparent 0.1deg,var(--ray-2) 1.3deg,transparent 2.5deg,transparent 11.9deg,var(--ray-2) 13.4deg,transparent 14.8deg,transparent 24.2deg,var(--ray-2) 25.0deg,transparent 25.9deg,transparent 36.2deg,var(--ray-2) 37.0deg,transparent 37.7deg,transparent 43.2deg,var(--ray-2) 44.6deg,transparent 45.9deg,transparent 52.7deg,var(--ray-2) 53.7deg,transparent 54.8deg,transparent 62.5deg,var(--ray-2) 63.7deg,transparent 65.0deg,transparent 77.0deg,var(--ray-2) 78.2deg,transparent 79.3deg,transparent 88.4deg,var(--ray-2) 89.3deg,transparent 90.3deg,transparent 97.8deg,var(--ray-2) 99.0deg,transparent 100.2deg,transparent 107.9deg,var(--ray-2) 109.0deg,transparent 110.0deg,transparent 119.4deg,var(--ray-2) 120.9deg,transparent 122.5deg,transparent 128.3deg,var(--ray-2) 129.6deg,transparent 130.8deg,transparent 136.7deg,var(--ray-2) 138.0deg,transparent 139.3deg,transparent 150.1deg,var(--ray-2) 151.7deg,transparent 153.3deg,transparent 162.3deg,var(--ray-2) 163.2deg,transparent 164.1deg,transparent 170.2deg,var(--ray-2) 171.5deg,transparent 172.7deg,transparent 179.1deg,var(--ray-2) 180.1deg,transparent 181.2deg,transparent 190.8deg,var(--ray-2) 191.5deg,transparent 192.2deg,transparent 200.1deg,var(--ray-2) 201.5deg,transparent 202.9deg,transparent 211.6deg,var(--ray-2) 212.4deg,transparent 213.3deg,transparent 223.0deg,var(--ray-2) 224.4deg,transparent 225.9deg,transparent 232.3deg,var(--ray-2) 233.4deg,transparent 234.4deg,transparent 245.0deg,var(--ray-2) 246.4deg,transparent 247.9deg,transparent 257.0deg,var(--ray-2) 258.5deg,transparent 259.9deg,transparent 265.2deg,var(--ray-2) 266.2deg,transparent 267.2deg,transparent 275.7deg,var(--ray-2) 277.2deg,transparent 278.7deg,transparent 290.2deg,var(--ray-2) 291.0deg,transparent 291.7deg,transparent 296.6deg,var(--ray-2) 297.4deg,transparent 298.2deg,transparent 307.2deg,var(--ray-2) 308.3deg,transparent 309.4deg,transparent 319.9deg,var(--ray-2) 320.8deg,transparent 321.6deg,transparent 327.2deg,var(--ray-2) 328.3deg,transparent 329.3deg,transparent 339.6deg,var(--ray-2) 340.8deg,transparent 341.9deg,transparent 353.2deg,var(--ray-2) 354.5deg,transparent 355.7deg,transparent 360deg);filter:blur(.6px);animation:awSpin 90s linear infinite reverse}
+.emb .bloom{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;background:radial-gradient(circle,var(--core) 0 18%,var(--glow) 45%,transparent 70%);animation:awBloom 3.2s ease-in-out infinite}
+.emb .core{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.emb .core i{font-size:40px;color:var(--leg-icon);filter:drop-shadow(0 1px 0 var(--s0))}
+.emb .core img{width:56px;height:auto;transform:translate(22px,-6px);filter:drop-shadow(0 3px 4px var(--leg-drop)) drop-shadow(0 0 10px var(--glow));animation:awBob 4s ease-in-out infinite}
+/* #endregion */
+
+/* #region [SunMoon] Mặt trời (Giải Nhất) và trăng lưỡi liềm (Người sành sỏi) nét mảnh, quỹ đạo, sao */
+.sm{position:absolute;left:50%;top:50%;width:240px;height:240px;margin:-120px 0 0 -120px;overflow:visible;filter:drop-shadow(0 0 12px var(--glow))}
+.sm .s0,.sm .m0{stop-color:var(--s0)} .sm .s1,.sm .m1{stop-color:var(--s1)} .sm .s2,.sm .m2{stop-color:var(--s2)}
+.sm .orb{fill:none;stroke:var(--line);stroke-width:.8;opacity:.55;transform-origin:120px 120px;animation:awSpin 80s linear infinite}
+.sm .orb .dash{stroke-dasharray:6 5}
+.sm .orb .dot{stroke-dasharray:1 5;stroke-linecap:round;stroke-width:1.4}
+.sm .orb .pl{fill:var(--line);stroke:none}
+.sm .rays{fill:url(#sunG);stroke:var(--line);stroke-width:1.2;stroke-linejoin:round;transform-origin:120px 120px;animation:awSpin 40s linear infinite}
+.sm .body{stroke:var(--line);stroke-width:1.4}
+.sun .body{fill:url(#sunG)}
+.moon .body{fill:url(#moonG)}
+.sm .ring{fill:none;stroke:var(--line);stroke-width:.9;stroke-dasharray:2 3;opacity:.8}
+.moon .cres{transform-origin:120px 120px;animation:awRock 6s ease-in-out infinite}
+.sm .st{fill:var(--s0);stroke:var(--line);stroke-width:.8;transform-box:fill-box;transform-origin:center;animation:awTwinkle 3s ease-in-out infinite}
+.sm .st:nth-child(2n){animation-delay:1.2s}.sm .st:nth-child(3n){animation-delay:2.1s}
+/* #endregion */
+
+/* #region [Text] Nhãn, tiêu đề, mô tả, chip */
+.award .tx{display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;z-index:1;height:100%}
+.award .lab{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--ink);background:linear-gradient(90deg,var(--ray),var(--core),var(--ray-2),var(--ray));background-size:200% 100%;animation:awFlow 4s linear infinite;box-shadow:0 0 18px -2px var(--glow)}
+.award h3{margin:4px 0 0;font-size:28px;font-weight:600;line-height:1.2;color:var(--text);text-shadow:0 0 22px var(--glow)}
+.award p{margin:0;color:var(--muted);max-width:46ch}
+.award .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:auto;padding-top:4px}
+.award span.chip{cursor:default}
+/* #endregion */
+
+/* #region [Exhibit] Trưng bày kiểu bảo tàng: tranh trong khung vàng dưới đèn rọi bên trái, chữ bên phải */
+.exhibit{grid-column:1/-1;margin-top:40px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.wall{position:relative;padding-top:120px;display:grid;justify-items:center}
+.lamp{position:absolute;top:0;left:50%;width:74px;height:30px;margin-left:-37px;border-radius:8px 8px 40px 40px;background:var(--ex-lamp);z-index:2}
+.lamp::before{content:"";position:absolute;left:50%;bottom:100%;width:6px;height:18px;margin-left:-3px;background:var(--ex-lamp-rod)}
+.lamp::after{content:"";position:absolute;left:12px;right:12px;bottom:-3px;height:7px;border-radius:50%;background:var(--ex-lamp-light);box-shadow:0 0 18px 6px var(--ex-spot)}
+.beam{position:absolute;top:28px;left:50%;width:560px;height:540px;margin-left:-280px;pointer-events:none;background:linear-gradient(180deg,var(--ex-spot),transparent 92%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);filter:blur(6px);animation:exBreath 6s ease-in-out infinite}
+.wall::after{content:"";position:absolute;left:50%;top:120px;width:520px;height:460px;margin-left:-260px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,var(--ex-pool),transparent)}
+.art{position:relative;margin:0;width:400px;max-width:100%;aspect-ratio:640/665;filter:drop-shadow(0 18px 22px var(--ex-shadow))}
+.art a{position:absolute;left:8.5%;top:11%;width:83%;height:75.5%;display:block;overflow:hidden}
+.art a::before{content:"";position:absolute;inset:-24px;background:url(/assets/img/team-minh-chat.webp) center bottom/cover;filter:blur(14px)}
+.art a img{position:relative;display:block;width:86.5%;height:auto;margin:1.9% auto 0}
+.art .frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.exhibit .txt h3{margin:0 0 10px;font-size:30px;font-weight:600;display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.exhibit .txt h3 i{font-size:22px;color:var(--ex-initial)}
+.exhibit .txt p{margin:0 0 12px;color:var(--muted);font-size:17px}
+.exhibit .txt .credit{font-size:13px;font-style:italic}
+.exhibit .txt .links{display:flex;flex-wrap:wrap;gap:10px 22px}
+.exhibit .txt .more{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--lav);text-decoration:none}
+.exhibit .txt .more:hover{text-decoration:underline}
+@keyframes exBreath{50%{opacity:.75}}
+@media (max-width:900px){
+  .exhibit{grid-template-columns:1fr;gap:20px;margin-top:-60px}
+  .wall{overflow-x:clip}
+  .exhibit .txt h3{font-size:26px}
+  .art{width:320px}
+}
+/* #endregion */
+
+/* #region [Sparkles] Sao lấp lánh hai bên mép thẻ */
+.sp{position:absolute;font-style:normal;font-size:14px;color:var(--ray-2);text-shadow:0 0 8px var(--glow);opacity:0;pointer-events:none;animation:awRise 4.2s ease-in-out infinite}
+.sp:nth-of-type(1){left:6%;top:12%;font-size:12px}
+.sp:nth-of-type(2){left:88%;top:20%;font-size:17px;animation-delay:.7s}
+.sp:nth-of-type(3){left:13%;top:76%;font-size:10px;animation-delay:1.4s}
+.sp:nth-of-type(4){left:93%;top:60%;font-size:14px;animation-delay:2.1s}
+.sp:nth-of-type(5){left:81%;top:84%;font-size:18px;animation-delay:2.8s}
+.sp:nth-of-type(6){left:3%;top:44%;font-size:15px;animation-delay:3.5s}
+/* #endregion */
+
+/* #region [Motion] Keyframes và bản tĩnh */
+@keyframes awSpin{to{transform:rotate(360deg)}}
+@keyframes awRock{50%{transform:rotate(-6deg)}}
+@keyframes awBob{50%{transform:translate(22px,-12px)}}
+@keyframes awTwinkle{50%{transform:scale(.55);opacity:.5}}
+@keyframes awBloom{50%{transform:scale(1.12);opacity:.85}}
+@keyframes awFlow{to{background-position:-200% -200%}}
+@keyframes awRise{0%{opacity:0;transform:translateY(10px) scale(.6)}30%{opacity:1}70%{opacity:.8}100%{opacity:0;transform:translateY(-36px) scale(1)}}
+@media (prefers-reduced-motion:reduce){
+  .award,.award *,.award *::before,.award *::after,.beam{animation:none !important;transition:none !important}
+  .sp{opacity:.6}
+}
+/* #endregion */
+
+/* #region [Responsive] */
+@media (max-width:480px){
+  .emb{width:260px;height:220px}
+  .award h3{font-size:25px}
+}
+/* #endregion */

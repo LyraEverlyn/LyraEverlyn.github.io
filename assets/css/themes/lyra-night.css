@@ -1,0 +1,81 @@
+/**
+ * <summary>
+ * [Theme] Lyra Night – theme gốc. Định nghĩa MỌI biến màu cho chế độ sáng (:root) và tối (.dark).
+ * Theme khác chỉ cần tạo file mới trong themes/, nạp SAU file này và ghi đè các biến màu cần đổi.
+ * </summary>
+ */
+
+/* #region [Light] Chế độ sáng */
+:root{
+  /* nền và chữ */
+  --page:#F4F2FD; --surface:#FFFFFF; --row:#F0EDFC; --bc:#FFFFFF; --shadow:0 5px 0 #DCD6F3;
+  --text:#24224F; --muted:#5F5B8C; --line:#E2DDF5;
+  /* màu nhấn */
+  --lav:#7C6CE0; --lav-s:#ECE8FF; --lav-t:#4A3CB3;
+  --sky:#3E6BDB; --sky-s:#E2EBFF; --sky-t:#23459E;
+  --gold:#FFC94D; --gold-d:#D9981C; --gold-s:#FFF3D1; --gold-t:#6B4700;
+  --meadow:#7BC96F;
+  /* nút */
+  --on-gold:#4A3200; --gold-ic:#C98A12;
+  --btn-lav:#8E80F0; --btn-lav-d:#5A4BC4; --on-accent:#FFFFFF;
+  /* hero */
+  --hero:linear-gradient(160deg,#E9E5FF 0%,#DCE6FF 55%,#FFF1DA 100%);
+  --star:rgba(124,108,224,.35);
+  /* chòm sao Lyra ở hero */
+  --cst-line:rgba(62,72,180,.75); --cst-glow:rgba(124,108,224,.28); --cst-core:#3A3FB8;
+  --cst-halo:rgba(98,110,240,.55); --cst-spark:rgba(255,201,77,.9); --cst-label:#4A3CB3;
+  --cst-tri:rgba(74,60,179,.35); --cst-near:rgba(62,107,219,.5); --cst-near-star:#3E4FB8; --cst-name:#3E6BDB; --cst-neb:rgba(143,178,255,.35);
+  /* nền sau ảnh phần ý nghĩa tên: đĩa trời đêm để nét sáng của ảnh nổi trên nền sáng */
+  --nm-fig:radial-gradient(closest-side,#1B1F5A 0%,#1B1F5A 45%,rgba(27,31,90,0) 100%);
+  /* khối "Lyra + Everlyn =": luôn là trời đêm ở cả hai chế độ */
+  --eq-bg:radial-gradient(600px 220px at 50% 50%,rgba(120,150,255,.22),transparent 70%),linear-gradient(160deg,#1E2160,#111441);
+  --eq-line:#2A2F6E; --eq-text:#EEF0FF; --eq-muted:#A8ACD9; --eq-r:#B6AAFF;
+  /* thẻ thành tích: hào quang tia sáng sau cúp và huy chương */
+  --leg-g-ray:rgba(255,170,20,.75); --leg-g-ray-2:rgba(255,205,90,.9); --leg-g-core:#FFE7A3; --leg-g-glow:rgba(255,185,40,.45);
+  --leg-l-ray:rgba(110,120,255,.7); --leg-l-ray-2:rgba(150,170,255,.9); --leg-l-core:#D8DEFF; --leg-l-glow:rgba(120,120,255,.4);
+  --leg-g-ink:#3A2600; --leg-l-ink:#1E1660; --leg-drop:rgba(0,0,0,.3); --leg-icon:#6B3B00;
+  --leg-g-line:#C98A12; --leg-g-s0:#FFF4C8; --leg-g-s1:#FFC94D; --leg-g-s2:#E99A10;
+  --leg-l-line:#6E78C8; --leg-l-s0:#FFFFFF; --leg-l-s1:#DCE2FF; --leg-l-s2:#9AA6E8;
+  /* trưng bày kiểu bảo tàng: đèn rọi xuống tranh có khung */
+  --ex-spot:rgba(255,196,90,.30); --ex-pool:rgba(255,190,80,.20); --ex-shadow:rgba(30,20,60,.35);
+  --ex-lamp:linear-gradient(180deg,#4A4F7A,#23284F); --ex-lamp-rod:#3A3F66; --ex-lamp-light:#FFF4D6;
+  --ex-initial:#C98A12;
+  /* lớp phủ: chú thích ảnh, thông báo */
+  --br-bar:#FFFFFF; --br-url:#F0EDFC; --br-line:#E2DDF5; --br-drop:rgba(60,50,140,.18); --br-dot-1:#FF6B6B; --br-dot-2:#FFC94D; --br-dot-3:#6BCB77; --br-lock:#2E9B5F;
+
+  --th-ring:rgba(124,108,224,.25); --th-glow:rgba(90,110,220,.28);
+
+  --ft-line:rgba(74,60,179,.45); --ft-star:rgba(74,60,179,.55); --ft-glow:rgba(255,190,70,.55);
+
+  --nv-on:#4A3CB3; --nv-glow:rgba(124,108,224,.45);
+
+  --overlay:rgba(14,16,51,.72); --toast-bg:#171A45; --on-overlay:#FFFFFF;
+  --drop:rgba(0,0,0,.12); --drop-soft:rgba(0,0,0,.1); --toast-shadow:rgba(0,0,0,.25);
+}
+/* #endregion */
+
+/* #region [Dark] Chế độ tối */
+.dark{
+  --page:#0E1033; --surface:#171A45; --row:#1E2255; --bc:#2A2F6E; --shadow:0 5px 0 #070822;
+  --text:#EEF0FF; --muted:#A8ACD9; --line:#262B62;
+  --lav:#B6AAFF; --lav-s:rgba(182,170,255,.14); --lav-t:#CFC7FF;
+  --sky:#8FB2FF; --sky-s:rgba(143,178,255,.14); --sky-t:#AFC8FF;
+  --gold:#FFC94D; --gold-d:#B97E0C; --gold-s:rgba(255,201,77,.14); --gold-t:#FFD983;
+  --hero:radial-gradient(800px 420px at 85% 10%,rgba(190,140,255,.22),transparent 65%),radial-gradient(600px 400px at 10% 90%,rgba(80,120,255,.18),transparent 70%),#111441;
+  --star:rgba(255,255,255,.8);
+  --cst-line:rgba(220,235,255,.85); --cst-glow:rgba(120,190,255,.35); --cst-core:#FFFFFF;
+  --cst-halo:rgba(120,200,255,.6); --cst-spark:rgba(200,235,255,.95); --cst-label:#E4ECFF;
+  --cst-tri:rgba(255,255,255,.38); --cst-near:rgba(110,150,255,.6); --cst-near-star:#DCE6FF; --cst-name:#7FA2FF; --cst-neb:rgba(60,110,230,.3);
+  --nm-fig:radial-gradient(closest-side,rgba(182,170,255,.14),transparent);
+  /* hào quang sáng trắng xanh trên nền đêm */
+  --leg-g-ray:rgba(255,200,80,.75); --leg-g-ray-2:rgba(255,244,210,.95); --leg-g-core:#FFFFFF; --leg-g-glow:rgba(255,200,80,.4);
+  --leg-l-ray:rgba(90,140,255,.75); --leg-l-ray-2:rgba(220,236,255,.95); --leg-l-core:#FFFFFF; --leg-l-glow:rgba(110,150,255,.4);
+  --leg-g-line:#FFD36B; --leg-g-s0:#FFFBE6; --leg-g-s1:#FFD36B; --leg-g-s2:#F2A516;
+  --ex-spot:rgba(255,236,190,.26); --ex-pool:rgba(255,226,160,.16); --ex-shadow:rgba(0,0,0,.6); --ex-initial:#FFC94D;
+  --th-ring:rgba(182,170,255,.3); --th-glow:rgba(110,150,255,.3);
+  --ft-line:rgba(182,170,255,.45); --ft-star:rgba(230,235,255,.85); --ft-glow:rgba(255,210,110,.6);
+  --nv-on:#FFFFFF; --nv-glow:rgba(182,170,255,.6);
+  --br-bar:#1E2255; --br-url:#141742; --br-line:#2A2F6E; --br-drop:rgba(0,0,0,.45); --br-lock:#7BD99A;
+  --leg-l-line:#C4D2FF; --leg-l-s0:#FFFFFF; --leg-l-s1:#DDE6FF; --leg-l-s2:#A9B8F0;
+}
+/* #endregion */

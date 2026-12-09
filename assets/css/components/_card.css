@@ -1,0 +1,9 @@
+/**
+ * <summary>
+ * [Card] Thẻ nền trắng bo góc có bóng.
+ * </summary>
+ */
+
+/* #region [Card] */
+.card{background:var(--surface);border:3px solid var(--bc);border-radius:22px;box-shadow:var(--shadow)}
+/* #endregion */

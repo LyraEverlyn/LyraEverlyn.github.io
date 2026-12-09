@@ -1,0 +1,34 @@
+/**
+ * <summary>
+ * [Projects] Thẻ dự án (MockviewAI).
+ * </summary>
+ */
+
+/* #region [Projects] */
+.proj{padding:26px 28px;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.15fr);gap:22px 26px;align-items:start}
+.appicon{display:block;width:88px;height:89px}
+.appicon canvas{display:block;width:100%;height:100%}
+.protect canvas.icon{background:none}
+.proj h3{margin:8px 0 6px;font-size:24px;font-weight:600}
+.proj p{margin:0;color:var(--muted);max-width:62em}
+.proj .acts{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.ptags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.ptags li{padding:4px 12px;border-radius:999px;background:var(--row);font-size:13px;font-weight:700}
+/* #endregion */
+
+/* #region [Browser preview] Khung trình duyệt chứa ảnh trang chủ mockviewai.com */
+.browser{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--br-line);background:var(--br-bar);box-shadow:0 14px 34px var(--br-drop);color:inherit;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
+.browser:hover,.browser:focus-visible{transform:translateY(-4px);box-shadow:0 20px 44px var(--br-drop)}
+.browser .bar{display:flex;align-items:center;gap:12px;padding:9px 12px;border-bottom:1px solid var(--br-line)}
+.browser .dots{display:flex;gap:6px}
+.browser .dots i{width:10px;height:10px;border-radius:50%;background:var(--br-dot-1)}
+.browser .dots i:nth-child(2){background:var(--br-dot-2)}
+.browser .dots i:nth-child(3){background:var(--br-dot-3)}
+.browser .url{flex:1;min-width:0;display:flex;align-items:center;gap:7px;padding:4px 12px;border-radius:999px;background:var(--br-url);color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden}
+.browser .url i{font-size:10px;color:var(--br-lock)}
+.browser .go{font-size:12px;color:var(--muted);transition:color .2s}
+.browser:hover .go{color:var(--sky)}
+.browser img{display:block;width:100%;height:auto}
+@media (max-width:1080px){.browser{grid-column:1/-1;max-width:760px}}
+@media (max-width:480px){.proj{grid-template-columns:1fr}}
+/* #endregion */

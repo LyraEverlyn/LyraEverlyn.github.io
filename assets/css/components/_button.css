@@ -1,0 +1,28 @@
+/**
+ * <summary>
+ * [Button] Nút lớn (.btn), chip (.chip), nhãn (.lab) và viên thuốc (.pill).
+ * </summary>
+ */
+
+/* #region [Button] */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px 0 6px;border:none;border-radius:999px;font:700 16px 'Lora',Georgia,serif;white-space:nowrap;text-decoration:none;cursor:pointer;transition:transform .12s}
+.btn:active{transform:translateY(2px)}
+.btn .ic{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;font-size:17px}
+.btn-gold{background:var(--gold);color:var(--on-gold);box-shadow:0 3px 0 var(--gold-d)}
+.btn-gold .ic{background:var(--on-accent);color:var(--gold-ic)}
+.btn-lav{background:var(--btn-lav);color:var(--on-accent);box-shadow:0 3px 0 var(--btn-lav-d)}
+.btn-lav .ic{background:var(--btn-lav-d);color:var(--on-accent)}
+/* #endregion */
+
+/* #region [Chip] */
+.chip{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:none;border-radius:999px;font:700 14px 'Lora',Georgia,serif;text-decoration:none;background:var(--lav-s);color:var(--lav-t);cursor:pointer}
+/* Nút chỉ có icon (đổi ngôn ngữ, đổi giao diện): tròn, cùng kích thước */
+.chip.ic-only{width:42px;padding:0;justify-content:center;font-size:17px}
+@media (max-width:480px){.acts-nav .chip:not(.ic-only){padding:0 12px}}
+/* #endregion */
+
+/* #region [Label] */
+.lab,.pill{font-family:'Lora',Georgia,serif;font-style:normal}
+.lab{display:inline-flex;align-items:center;gap:6px;padding:2px 12px;border-radius:999px;font-size:12px;font-weight:800}
+.pill{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
+/* #endregion */
