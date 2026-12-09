@@ -6,6 +6,8 @@
 
 /* #region [Base] */
 *{box-sizing:border-box}
+/* Chặn cuộn ngang do hiệu ứng tràn mép (hào quang, vệt đèn) và thanh cuộn của Windows; clip không phá position:sticky */
+html,body{overflow-x:clip}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--page);color:var(--text);font-family:'Lora',Georgia,serif;font-size:15.5px;line-height:1.6;transition:background .25s,color .25s}
 h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600}
