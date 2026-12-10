@@ -5,7 +5,9 @@
  *   bộ nhớ và vẽ lên canvas kèm watermark, nên không có link ảnh để tải.
  * - Chặn chuột phải, kéo, giữ lâu, phím lưu/in trên vùng ảnh và hiện cảnh báo.
  * - Làm mờ ảnh khi trang bị ẩn hoặc mất focus.
- * Giới hạn: khóa phải gửi xuống trình duyệt; không trang web nào chặn được
+ * - Khóa giải mã không nằm trong mã nguồn: lấy từ Cloudflare Worker (chỉ trả
+ *   khóa cho trang lyraeverlyn.github.io), giữ trong bộ nhớ, không lưu cache.
+ * Giới hạn: khóa vẫn phải gửi xuống trình duyệt; không trang web nào chặn được
  * chụp hay quay màn hình. Đây là lớp răn đe, không phải DRM.
  * © Lyra Everlyn. Code theo giấy phép MIT; ảnh bảo lưu mọi quyền.
  * </summary>
@@ -13,8 +15,8 @@
 (function(){
   'use strict';
   //#region [Config]
-  /** <summary>Khóa AES-256 (base64) dùng để giải mã ảnh.</summary> */
-  var IMG_KEY = 'yMJEFeQ49yCKQHI9JOlNnfmzCooddM+robz95g1wfSI=';
+  /** <summary>Cloudflare Worker trả khóa AES-256 (JSON {k: base64}) cho đúng Origin của trang.</summary> */
+  var KEY_URL = 'https://image.lyraeverlyn.workers.dev';
   var WATERMARK = '© Lyra Everlyn';
   var b = document.body, vi = document.documentElement.lang === 'vi';
   var MSG = vi
@@ -44,9 +46,18 @@
   //#region [Decrypt]
   /** <summary>Chuyển chuỗi base64 thành mảng byte.</summary> */
   function b64(s){ var r = atob(s), u = new Uint8Array(r.length); for(var i=0;i<r.length;i++) u[i]=r.charCodeAt(i); return u; }
-  var keyP = (window.crypto && crypto.subtle)
-    ? crypto.subtle.importKey('raw', b64(IMG_KEY), 'AES-GCM', false, ['decrypt'])
-    : Promise.reject(new Error('WebCrypto unavailable'));
+  /**
+   * <summary>Lấy khóa từ Worker (POST, không cache) rồi nhập vào WebCrypto, không cho xuất ra.</summary>
+   * <returns>Promise CryptoKey dùng chung cho mọi ảnh trên trang.</returns>
+   */
+  function loadKey(){
+    if (!(window.crypto && crypto.subtle)) return Promise.reject(new Error('WebCrypto unavailable'));
+    return fetch(KEY_URL, { method: 'POST', cache: 'no-store', credentials: 'omit' })
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(j){ return crypto.subtle.importKey('raw', b64(j.k), 'AES-GCM', false, ['decrypt']); });
+  }
+  var hasProtected = !!document.querySelector('canvas[data-protected]');
+  var keyP = hasProtected ? loadKey() : null;
 
   /**
    * <summary>Vẽ watermark "© Lyra Everlyn" ở góc và chéo giữa ảnh lớn.</summary>
