@@ -1,0 +1,14 @@
+/**
+ * <summary>
+ * [Reveal] Hiện dần khối nội dung khi cuộn tới, dùng kèm assets/js/_reveal.js.
+ * Khối có [data-rv] chỉ bị ẩn khi JS đã chạy (html.mo), JS thêm .in khi khối vào màn hình.
+ * Kiểu xuất hiện đổi qua biến: --mo-anim (tên keyframes), --mo-dur, --mo-step (độ trễ mỗi bậc), --i (bậc).
+ * </summary>
+ */
+
+/* #region [Reveal] */
+.mo [data-rv]:not(.in){opacity:0}
+.mo [data-rv].in{animation:var(--mo-anim,moRise) var(--mo-dur,.8s) cubic-bezier(.2,.7,.2,1) calc(var(--i,0) * var(--mo-step,.09s)) both}
+@keyframes moRise{from{opacity:0;translate:0 26px}}
+@media (prefers-reduced-motion:reduce){.mo [data-rv]{animation:none !important;opacity:1 !important;clip-path:none !important}}
+/* #endregion */

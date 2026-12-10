@@ -172,12 +172,14 @@
 <link rel="stylesheet" href="/assets/css/components/_section.css">
 <link rel="stylesheet" href="/assets/css/components/_footer.css">
 <link rel="stylesheet" href="/assets/css/components/_protect.css">
+<link rel="stylesheet" href="/assets/css/components/_reveal.css">
 <link rel="stylesheet" href="/assets/css/module-components/index/_hero.css">
 <link rel="stylesheet" href="/assets/css/module-components/index/_about.css">
 <link rel="stylesheet" href="/assets/css/module-components/index/_name-meaning.css">
 <link rel="stylesheet" href="/assets/css/module-components/index/_achievements.css">
 <link rel="stylesheet" href="/assets/css/module-components/index/_projects.css">
 <link rel="stylesheet" href="/assets/css/module-components/index/_links.css">
+<link rel="stylesheet" href="/assets/css/module-components/index/_motion.css">
 <link rel="stylesheet" href="/assets/css/index.css">
 <!-- #endregion -->
 </head>
@@ -275,10 +277,10 @@
 
   <!-- #region [About] -->
   <section class="sec" id="about" aria-labelledby="about-t">
-    <div class="sec-h"><span class="eyebrow"><i class="fa-solid fa-user-astronaut" aria-hidden="true"></i>Về mình</span>
+    <div class="sec-h" data-rv><span class="eyebrow"><i class="fa-solid fa-user-astronaut" aria-hidden="true"></i>Về mình</span>
       <h2 id="about-t">Lyra Everlyn là ai?</h2></div>
     <div class="about">
-      <aside class="card facts">
+      <aside class="card facts" data-rv>
         <div class="pf">
           <div class="avatar protect"><canvas class="face" data-protected data-src="/assets/img/protected/avatar.bin" width="155" height="149" role="img" aria-label="Ảnh đại diện của Lyra Everlyn"></canvas><img class="frame" src="/assets/img/avatar-frame.webp" alt="" width="480" height="526"></div>
           <span class="hello"><i class="fa-solid fa-hand-sparkles" aria-hidden="true"></i>Xin chào, mình là</span>
@@ -292,7 +294,7 @@
           <a class="btn btn-lav" href="#achievements"><span class="ic"><i class="fa-solid fa-trophy" aria-hidden="true"></i></span>Thành tích</a>
         </div>
       </aside>
-      <article class="card intro">
+      <article class="card intro" data-rv>
         <p>Xin chào! Mình là <strong>Lyra Everlyn</strong>, lập trình viên và người làm map <strong>Mini World</strong> đến từ Việt Nam.</p>
         <p>Mình là một trong những người làm ra <strong>MockviewAI</strong>, ứng dụng luyện phỏng vấn IT bằng giọng nói với AI.</p>
         <p>Trong Mini World, mình tự làm map và rất thích khám phá map của những người chơi khác. Với vai trò Người sành sỏi, mình trải nghiệm, viết đánh giá và đề cử những map hay nhất lên thư viện của game để nhiều người biết đến hơn.</p>
@@ -304,18 +306,18 @@
 
   <!-- #region [Name] -->
   <section class="sec" id="name" aria-labelledby="name-t">
-    <div class="sec-h"><span class="eyebrow"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>Cái tên</span>
+    <div class="sec-h" data-rv><span class="eyebrow"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>Cái tên</span>
       <h2 id="name-t">Ý nghĩa cái tên Lyra Everlyn</h2>
       <p>Nơi một vì sao gặp sự vĩnh cửu.</p></div>
     <div class="meaning">
-      <article class="mrow">
+      <article class="mrow" data-rv>
         <div class="fig"><img src="/assets/img/name/lyra-constellation.webp" alt="Chòm sao Lyra phát sáng" width="480" height="480" loading="lazy"></div>
         <div class="txt">
           <h3><i class="fa-solid fa-star" style="color:var(--sky)" aria-hidden="true"></i>Lyra <span class="pill" style="background:var(--sky-s);color:var(--sky-t)">Vì sao</span></h3>
           <p>Chòm Thiên Cầm, cây đàn của Orpheus treo giữa bầu trời, nơi có sao Chức Nữ Vega tỏa sáng: âm nhạc, ánh sáng và những câu chuyện được kể mãi qua nhiều thế hệ.</p>
         </div>
       </article>
-      <article class="mrow rev">
+      <article class="mrow rev" data-rv>
         <div class="fig"><img src="/assets/img/name/everlyn-infinity.webp" alt="Biểu tượng vô cực phát sáng kèm trái tim" width="760" height="359" loading="lazy"></div>
         <div class="txt">
           <h3><i class="fa-solid fa-infinity" style="color:var(--lav)" aria-hidden="true"></i>Everlyn <span class="pill" style="background:var(--lav-s);color:var(--lav-t)">Mãi mãi</span></h3>
@@ -323,27 +325,27 @@
         </div>
       </article>
       <figure class="eq">
-        <div class="t"><img src="/assets/img/name/lyra-constellation.webp" alt="" width="480" height="480" loading="lazy"><b>Lyra</b><small>Vì sao</small></div>
-        <span class="op" aria-hidden="true">+</span>
-        <div class="t"><img src="/assets/img/name/everlyn-infinity.webp" alt="" width="760" height="359" loading="lazy"><b>Everlyn</b><small>Mãi mãi</small></div>
-        <span class="op op-eq" aria-hidden="true">=</span>
-        <figcaption class="res"><span class="nm">Lyra Eve<span class="r">r</span>lyn</span><span class="tg">Khúc nhạc của những vì sao không bao giờ tắt.</span></figcaption>
+        <div class="t" data-rv><img src="/assets/img/name/lyra-constellation.webp" alt="" width="480" height="480" loading="lazy"><b>Lyra</b><small>Vì sao</small></div>
+        <span class="op" aria-hidden="true" data-rv>+</span>
+        <div class="t" data-rv><img src="/assets/img/name/everlyn-infinity.webp" alt="" width="760" height="359" loading="lazy"><b>Everlyn</b><small>Mãi mãi</small></div>
+        <span class="op op-eq" aria-hidden="true" data-rv>=</span>
+        <figcaption class="res" data-rv><span class="nm">Lyra Eve<span class="r">r</span>lyn</span><span class="tg">Khúc nhạc của những vì sao không bao giờ tắt.</span></figcaption>
       </figure>
-      <article class="card together">
+      <article class="card together" data-rv>
         <i class="fa-solid fa-music" aria-hidden="true"></i>
         <p>Ghép lại, cái tên là khúc nhạc của những vì sao không bao giờ tắt. Tên mở đầu bằng “Ly” và khép lại bằng “lyn”, như một vòng tròn trọn vẹn, như sao trời cứ xoay vòng rồi lại trở về đúng chỗ của mình.</p>
       </article>
     </div>
-    <p class="note"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i><span>Là <strong>Everlyn</strong>, có chữ r, không phải Evelyn. Chính chữ “r” ấy làm nên sự khác biệt.</span></p>
+    <p class="note" data-rv><i class="fa-solid fa-lightbulb" aria-hidden="true"></i><span>Là <strong>Everlyn</strong>, có chữ r, không phải Evelyn. Chính chữ “r” ấy làm nên sự khác biệt.</span></p>
   </section>
   <!-- #endregion -->
 
   <!-- #region [Achievements] -->
   <section class="sec" id="achievements" aria-labelledby="ach-t">
-    <div class="sec-h"><span class="eyebrow"><i class="fa-solid fa-trophy" aria-hidden="true"></i>Thành tích</span>
+    <div class="sec-h" data-rv><span class="eyebrow"><i class="fa-solid fa-trophy" aria-hidden="true"></i>Thành tích</span>
       <h2 id="ach-t">Thành tích Mini World</h2></div>
     <div class="awards">
-      <article class="award gold" data-tilt>
+      <article class="award gold" data-tilt data-rv>
         <i class="sp" aria-hidden="true">✦</i>
         <i class="sp" aria-hidden="true">✦</i>
         <i class="sp" aria-hidden="true">✦</i>
@@ -361,7 +363,7 @@
           </div>
         </div>
       </article>
-      <article class="award lav" data-tilt>
+      <article class="award lav" data-tilt data-rv>
         <i class="sp" aria-hidden="true">✦</i>
         <i class="sp" aria-hidden="true">✦</i>
         <i class="sp" aria-hidden="true">✦</i>
@@ -379,7 +381,7 @@
           </div>
         </div>
       </article>
-      <article class="exhibit">
+      <article class="exhibit" data-rv>
         <div class="wall">
           <span class="lamp" aria-hidden="true"></span>
           <span class="beam" aria-hidden="true"></span>
@@ -405,9 +407,9 @@
 
   <!-- #region [Projects] -->
   <section class="sec" id="projects" aria-labelledby="proj-t">
-    <div class="sec-h"><span class="eyebrow"><i class="fa-solid fa-rocket" aria-hidden="true"></i>Dự án</span>
+    <div class="sec-h" data-rv><span class="eyebrow"><i class="fa-solid fa-rocket" aria-hidden="true"></i>Dự án</span>
       <h2 id="proj-t">Dự án của Lyra Everlyn</h2></div>
-    <article class="card proj">
+    <article class="card proj" data-rv>
       <span class="appicon protect"><canvas class="icon" data-protected data-src="/assets/img/protected/mockviewai-icon.bin" width="88" height="89" role="img" aria-label="Biểu tượng ứng dụng MockviewAI"></canvas></span>
       <div>
         <span class="lab" style="background:var(--sky-s);color:var(--sky-t)"><i class="fa-solid fa-code" aria-hidden="true"></i>C# · AI</span>
@@ -428,18 +430,18 @@
 
   <!-- #region [Links] -->
   <section class="sec" id="find-me" aria-labelledby="find-t">
-    <div class="sec-h"><span class="eyebrow"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i>Liên hệ</span>
+    <div class="sec-h" data-rv><span class="eyebrow"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i>Liên hệ</span>
       <h2 id="find-t">Tìm Lyra Everlyn trên mạng</h2></div>
     <div class="findme">
       <!-- #region [Thumbnail] Ảnh bìa Lyra Everlyn, mã hóa và vẽ trên canvas -->
-      <figure class="thumb protect"><canvas data-protected data-src="/assets/img/protected/thumb.bin" width="600" height="357" role="img" aria-label="Lyra Everlyn nhảy múa giữa đồng hoa dưới chòm sao Thiên Cầm"></canvas></figure>
+      <figure class="thumb protect" data-rv><canvas data-protected data-src="/assets/img/protected/thumb.bin" width="600" height="357" role="img" aria-label="Lyra Everlyn nhảy múa giữa đồng hoa dưới chòm sao Thiên Cầm"></canvas></figure>
       <!-- #endregion -->
       <div class="links">
-        <a class="card lk" href="https://github.com/LyraEverlyn" target="_blank" rel="noopener me"><span class="lo" style="background:#24292F"><i class="fa-brands fa-github" aria-hidden="true"></i></span><div><b>GitHub</b><span>@LyraEverlyn</span></div></a>
-        <a class="card lk" href="https://www.facebook.com/lyraeverlyn" target="_blank" rel="noopener me"><span class="lo" style="background:#1877F2"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></span><div><b>Facebook</b><span>lyraeverlyn</span></div></a>
-        <a class="card lk" href="https://www.instagram.com/lyraeverlyn/" target="_blank" rel="noopener me"><span class="lo" style="background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span><div><b>Instagram</b><span>@lyraeverlyn</span></div></a>
-        <a class="card lk" href="https://www.tiktok.com/@lyraeverlyn" target="_blank" rel="noopener me"><span class="lo" style="background:#111"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></span><div><b>TikTok</b><span>@lyraeverlyn</span></div></a>
-        <a class="card lk wide" href="mailto:lyraeverlyn@protonmail.com"><span class="lo" style="background:#6D4AFF"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span><div><b>Email</b><span>lyraeverlyn@protonmail.com</span></div></a>
+        <a class="card lk" href="https://github.com/LyraEverlyn" target="_blank" rel="noopener me" data-rv><span class="lo" style="background:#24292F"><i class="fa-brands fa-github" aria-hidden="true"></i></span><div><b>GitHub</b><span>@LyraEverlyn</span></div></a>
+        <a class="card lk" href="https://www.facebook.com/lyraeverlyn" target="_blank" rel="noopener me" data-rv><span class="lo" style="background:#1877F2"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></span><div><b>Facebook</b><span>lyraeverlyn</span></div></a>
+        <a class="card lk" href="https://www.instagram.com/lyraeverlyn/" target="_blank" rel="noopener me" data-rv><span class="lo" style="background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span><div><b>Instagram</b><span>@lyraeverlyn</span></div></a>
+        <a class="card lk" href="https://www.tiktok.com/@lyraeverlyn" target="_blank" rel="noopener me" data-rv><span class="lo" style="background:#111"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></span><div><b>TikTok</b><span>@lyraeverlyn</span></div></a>
+        <a class="card lk wide" href="mailto:lyraeverlyn@protonmail.com" data-rv><span class="lo" style="background:#6D4AFF"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span><div><b>Email</b><span>lyraeverlyn@protonmail.com</span></div></a>
       </div>
     </div>
   </section>
@@ -455,7 +457,7 @@
   </div>
   <!-- #endregion -->
   <a class="totop" href="#top" aria-label="Lên đầu trang" title="Lên đầu trang"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z"/></svg><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
-  <div class="foot-in">
+  <div class="foot-in" data-rv>
     <p class="motto"><img src="/assets/img/favicon.png" alt="" width="64" height="64">Như những vì sao Thiên Cầm, luôn tỏa sáng.</p>
     <nav class="foot-soc" aria-label="Lyra Everlyn trên mạng xã hội">
       <a href="https://github.com/LyraEverlyn" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
@@ -472,6 +474,7 @@
 <!-- #region [Scripts] -->
 <script src="/assets/js/index.js" defer></script>
 <script src="/assets/js/_protect.js" defer></script>
+<script src="/assets/js/_reveal.js" defer></script>
 <!-- #endregion -->
 </body>
 </html>
