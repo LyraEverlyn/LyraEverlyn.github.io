@@ -1,0 +1,79 @@
+/**
+ * <summary>
+ * [Sky] Chuyển động của bầu trời sao (Tam giác mùa hè) trong phần Hero của index.html.
+ * Mở đầu "vẽ bản đồ sao": từng ngôi sao bừng sáng theo thứ tự, nét Lyra, Thiên Nga, Thiên Ưng được vẽ ra,
+ * rồi một vệt sáng dẫn nét quanh Tam giác mùa hè, tới đâu tên sao hiện tới đó.
+ * Sau đó là "gảy đàn": js/_sky.js gảy dây đàn Lyra và gắn lớp .pluck để file này phát sóng âm,
+ * cho sao loé khi sóng chạm tới (độ trễ --wd theo khoảng cách) và thả nốt nhạc bay lên.
+ * Chỉ dùng opacity, scale, translate, stroke-dashoffset, mọi thứ nằm trong viewBox 615x856.
+ * Khi bật "giảm chuyển động": bầu trời đứng yên, đầy đủ như hình tĩnh.
+ * </summary>
+ */
+
+/* #region [Base] Phần chỉ dùng cho chuyển động: mặc định ẩn, không ảnh hưởng hình tĩnh */
+.sky-svg .run path{fill:none;stroke-linecap:round;opacity:0}
+.sky-svg .run .tail{stroke:var(--cst-halo);stroke-width:4;stroke-opacity:.45;stroke-dasharray:.13 2;--o:.13px}
+.sky-svg .run .head{stroke:var(--cst-spark);stroke-width:2.6;stroke-dasharray:.018 2;--o:.018px}
+.sky-svg .run{filter:drop-shadow(0 0 4px var(--cst-halo))}
+.sky-svg .wv{fill:none;stroke:var(--cst-halo);stroke-width:1.6;vector-effect:non-scaling-stroke;opacity:0;transform-box:view-box;transform-origin:386px 262px}
+.sky-svg .note{fill:var(--cst-spark);opacity:0;filter:drop-shadow(0 0 3px var(--cst-halo));transform-box:fill-box;transform-origin:center}
+.sky-svg .harp{fill:transparent}
+.sky-svg .halo,.sky-svg .near circle{transform-box:fill-box;transform-origin:center}
+/* #endregion */
+
+@media (prefers-reduced-motion:no-preference){
+  /* #region [Ignite] Sao bừng sáng lần lượt (--on): Vega trước, rồi Lyra, Deneb, Altair, sao lân cận; sau đó nhấp nháy (--d) */
+  .sky-svg .neb{animation:skFade 2.4s ease-out backwards}
+  .sky-svg .st>g{animation:skTwinkle 3.6s var(--d) ease-in-out infinite,skIgnite 1s var(--on) cubic-bezier(.3,.7,.3,1) backwards}
+  .sky-svg .vega>g{animation:skPulse 3.6s 2.2s ease-in-out infinite,skIgnite 1.4s var(--on) cubic-bezier(.3,.7,.3,1) backwards}
+  .sky-svg .near circle{animation:skIgnite .8s var(--on) ease-out backwards}
+  /* #endregion */
+
+  /* #region [Draw] Nét Lyra (đầu đàn, hai dây, đáy đàn), rồi Thiên Nga, Thiên Ưng, cuối cùng Tam giác mùa hè cùng vệt sáng dẫn nét */
+  .sky-svg .lyra .ln,.sky-svg .lyra .glow{stroke-dasharray:1;stroke-dashoffset:1;animation:skDraw 1.3s .7s ease-in-out forwards}
+  .sky-svg .lyra .str{animation:skDraw .6s 1.9s ease-in forwards}
+  .sky-svg .lyra .base{animation:skDraw .4s 2.45s ease-out forwards}
+  .sky-svg .lyra .glow.str{stroke-dasharray:none;animation:skFade .8s 1.9s ease-out backwards}
+  .sky-svg .near .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:skDraw 1.5s 1.8s ease-in-out forwards}
+  .sky-svg .near .aql{animation-delay:2.2s}
+  .sky-svg .tri{stroke-dasharray:1;stroke-dashoffset:1;animation:skDraw 2s 2.8s linear forwards}
+  .sky-svg .run path{animation:skRun 2s 2.8s linear}
+  .sky-svg .vega .halo{animation:skFlash 1.2s 2.6s ease-out}
+  .sky-svg .b-deneb .halo{animation:skFlash 1.2s 3.1s ease-out}
+  .sky-svg .b-altair .halo{animation:skFlash 1.2s 3.9s ease-out}
+  /* #endregion */
+
+  /* #region [Labels] Tên hiện ra khi nét vẽ tới */
+  .sky-svg .lbl text{animation:skRise .9s var(--lb,3s) cubic-bezier(.2,.7,.2,1) backwards}
+  .sky-svg .lbl .nm{--lb:1.9s;animation-name:skSpread;animation-duration:1.8s}
+  .sky-svg .lbl .nm-s{--lb:2.6s}
+  .sky-svg .s-vega{--lb:2.8s} .sky-svg .s-deneb{--lb:3.25s} .sky-svg .s-altair{--lb:4.05s}
+  .sky-svg .c-cyg{--lb:3.1s} .sky-svg .c-aql{--lb:3.5s}
+  /* #endregion */
+
+  /* #region [Pluck] Mỗi lần gảy: 3 vòng sóng âm, sao loé khi sóng chạm tới, nốt nhạc bay lên */
+  .sky-svg .harp{pointer-events:auto;cursor:pointer}
+  .sky-svg.pluck .wv{animation:skWave 2.86s linear}
+  .sky-svg.pluck .w2{animation-delay:.2s;stroke-width:1.1}
+  .sky-svg.pluck .w3{animation-delay:.4s;stroke-width:.7}
+  .sky-svg.pluck .st .halo{animation:skHit 1s var(--wd) ease-out}
+  .sky-svg.pluck .near circle{animation:skHitDot .9s var(--wd) ease-out}
+  .sky-svg.pluck .note{animation:skNote 2.6s var(--nd) ease-out}
+  /* #endregion */
+}
+
+/* #region [Keyframes] */
+@keyframes skFade{from{opacity:0}}
+@keyframes skTwinkle{50%{opacity:.55;transform:scale(.82)}}
+@keyframes skPulse{50%{opacity:.8;transform:scale(1.12) rotate(12deg)}}
+@keyframes skIgnite{0%{opacity:0;scale:0}55%{opacity:1;scale:1.6}100%{scale:1}}
+@keyframes skDraw{to{stroke-dashoffset:0}}
+@keyframes skRun{from{opacity:1;stroke-dashoffset:var(--o)}to{opacity:1;stroke-dashoffset:calc(var(--o) - 1px)}}
+@keyframes skFlash{40%{scale:1.7;opacity:1}}
+@keyframes skRise{from{opacity:0;translate:0 8px}}
+@keyframes skSpread{from{opacity:0;letter-spacing:.62em}}
+@keyframes skWave{0%{scale:.04;opacity:0}6%{opacity:.85}100%{scale:6;opacity:0}}
+@keyframes skHit{35%{scale:1.8;opacity:1}}
+@keyframes skHitDot{35%{scale:2.4;fill:var(--cst-core)}}
+@keyframes skNote{0%{opacity:0;translate:0 6px;scale:.6}18%{opacity:.95;scale:1}100%{opacity:0;translate:var(--nx) -70px;rotate:14deg;scale:.9}}
+/* #endregion */

@@ -2,6 +2,7 @@
  * <summary>
  * [Hero] Phần mở đầu của index.html: cao đủ màn hình trừ nav, chòm sao Lyra nổi bật
  * trên nền Tam giác mùa hè mờ, sao nhấp nháy, tên, khẩu hiệu và giới thiệu ngắn.
+ * Chuyển động của bầu trời sao nằm ở _sky.css.
  * </summary>
  */
 
@@ -19,26 +20,20 @@
 .sky-svg{width:100%;height:100%;overflow:visible;font-family:inherit}
 .n0{stop-color:var(--cst-neb)} .n1{stop-color:var(--cst-neb);stop-opacity:0}
 .h0{stop-color:var(--cst-core)} .h1{stop-color:var(--cst-halo)} .h2{stop-color:var(--cst-halo);stop-opacity:0}
-.tri{fill:none;stroke:var(--cst-tri);stroke-width:1.2}
+.tri{fill:none;stroke:var(--cst-tri);stroke-width:1.2;stroke-linejoin:round}
 .near{fill:var(--cst-near-star)}
-.near .ln{fill:none;stroke:var(--cst-near);stroke-width:1.3;stroke-linecap:round}
+.near .ln{fill:none;stroke:var(--cst-near);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 .st .core{fill:var(--cst-core)}
-.st>g{animation:cst-tw 3.6s ease-in-out infinite;animation-delay:var(--d)}
 .bright{opacity:.85}
-.lyra .glow{fill:none;stroke:var(--cst-glow);stroke-width:7;stroke-linecap:round}
-.lyra .ln{fill:none;stroke:var(--cst-line);stroke-width:1.8;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:cst-draw 2.4s .3s ease-out forwards}
+.lyra .glow{fill:none;stroke:var(--cst-glow);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.lyra .ln{fill:none;stroke:var(--cst-line);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .lyra .spark{fill:var(--cst-spark)}
-.lyra .vega>g{animation-name:cst-pulse}
 .lbl text{font-weight:700}
 .lbl .star{fill:var(--cst-label);font-size:15px}
 .lbl .nm{fill:var(--cst-label);font-size:30px;letter-spacing:.3em}
 .lbl .nm-s{fill:var(--cst-label);font-size:12px;font-weight:600;letter-spacing:.18em;opacity:.75;text-transform:uppercase}
 .lbl .cn{fill:var(--cst-name);font-size:18px}
 .lbl .cn-s{fill:var(--cst-name);font-size:11px;font-weight:600;letter-spacing:.14em;opacity:.7;text-transform:uppercase}
-@keyframes cst-draw{to{stroke-dashoffset:0}}
-@keyframes cst-tw{50%{opacity:.55;transform:scale(.82)}}
-@keyframes cst-pulse{50%{opacity:.8;transform:scale(1.12) rotate(12deg)}}
-@media (prefers-reduced-motion:reduce){.lyra .ln{animation:none;stroke-dashoffset:0}.st>g{animation:none}}
 /* #endregion */
 
 

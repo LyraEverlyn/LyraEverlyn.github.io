@@ -1,0 +1,62 @@
+/**
+ * <summary>
+ * [Motion] Kịch bản chuyển động "kể chuyện" của index.html: mỗi phần xuất hiện theo nội dung của nó.
+ * Cơ chế hiện khi cuộn nằm ở components/_reveal.css; file này chỉ chọn kiểu, thời lượng và thứ tự.
+ * Không đổi bố cục: chỉ dùng opacity, translate, scale, filter, clip-path. Tắt khi bật "giảm chuyển động".
+ * </summary>
+ */
+
+/* #region [Keyframes] */
+@keyframes moFade{from{opacity:0}}
+@keyframes moRise{from{opacity:0;translate:0 26px}}
+@keyframes moFocus{from{opacity:0;filter:blur(10px);scale:.96}}
+@keyframes moLeft{from{opacity:0;translate:-56px 0}}
+@keyframes moRight{from{opacity:0;translate:56px 0}}
+@keyframes moPop{0%{opacity:0;scale:.6}60%{opacity:1;scale:1.06}100%{scale:1}}
+@keyframes moZoom{from{opacity:0;scale:.82}}
+@keyframes moWipe{from{clip-path:inset(0 100% 0 0 round 22px)}to{clip-path:inset(0 0 0 0 round 22px)}}
+@keyframes moBurst{0%{opacity:0;scale:.3}45%{opacity:1;scale:1.6}100%{scale:1}}
+@keyframes moLamp{0%{opacity:0}15%{opacity:.8}22%{opacity:0}34%{opacity:.9}40%{opacity:.1}52%{opacity:1}}
+@keyframes moBounce{30%{translate:0 -5px;rotate:-10deg}60%{translate:0 1px;rotate:6deg}}
+@keyframes moSpin{from{opacity:0;scale:0;rotate:-180deg}}
+/* #endregion */
+
+/* #region [Hero] Bầu trời sao (_sky.css) sáng lên trước, rồi tới tên, khẩu hiệu và giới thiệu */
+.stars i{animation:moFade 1.2s ease-out backwards,tw 3.2s ease-in-out infinite}
+.hero h1{animation:moFocus 1.4s 1.2s ease-out both}
+.tag{animation:moRise .9s 1.9s cubic-bezier(.2,.7,.2,1) both}
+.sub{animation:moRise .9s 2.15s cubic-bezier(.2,.7,.2,1) both}
+/* #endregion */
+
+/* #region [Section] Icon nhỏ trên tiêu đề xoay vào khi tiêu đề hiện */
+.sec-h.in .eyebrow i{animation:moSpin 1s .2s ease-out backwards}
+/* #endregion */
+
+/* #region [Name] Hàng Lyra trượt từ trái, Everlyn từ phải; phép cộng hiện từng phần */
+.mrow{--mo-anim:moLeft;--mo-dur:1s}
+.mrow.rev{--mo-anim:moRight}
+.eq>*{--mo-anim:moPop;--mo-dur:.6s;--mo-step:.28s}
+.eq>.res{--mo-dur:.9s}
+/* #endregion */
+
+/* #region [Achievements] Huy hiệu phóng to kèm luồng sáng; đèn rọi chớp rồi bật sáng */
+.award{--mo-anim:moZoom;--mo-dur:1s;--mo-step:.25s}
+.award.in .bloom{animation:moBurst 1.4s .3s ease-out backwards,awBloom 3.2s 1.7s ease-in-out infinite}
+.exhibit{--mo-anim:moFade;--mo-dur:.4s;--mo-step:0s}
+.mo .exhibit[data-rv]:not(.in) .beam{opacity:0}
+.exhibit.in .beam{animation:moLamp 1.4s .3s steps(1) backwards,exBreath 6s 1.7s ease-in-out infinite}
+.exhibit.in .art{animation:moFade 1s 1s ease-out backwards}
+.exhibit.in .txt{animation:moRight 1s 1.2s cubic-bezier(.2,.7,.2,1) backwards}
+/* #endregion */
+
+/* #region [Links] Ảnh bìa mở màn từ trái sang, thẻ liên kết trượt vào lần lượt, icon nhún khi hover */
+.thumb{--mo-anim:moWipe;--mo-dur:1.3s}
+.links>.lk{--mo-anim:moRight;--mo-dur:.7s;--mo-step:.12s}
+.lk:hover .lo i{animation:moBounce .6s ease}
+/* #endregion */
+
+/* #region [Reduced] Người xem bật giảm chuyển động: hiện mọi thứ ngay, không hiệu ứng */
+@media (prefers-reduced-motion:reduce){
+  .hero h1,.tag,.sub,.stars i,.sec-h .eyebrow i,.award .bloom,.exhibit .beam,.exhibit .art,.exhibit .txt,.lk .lo i{animation:none !important;opacity:1 !important}
+}
+/* #endregion */

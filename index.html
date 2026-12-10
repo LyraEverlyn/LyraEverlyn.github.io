@@ -172,12 +172,15 @@
 <link rel="stylesheet" href="/assets/css/components/_section.css">
 <link rel="stylesheet" href="/assets/css/components/_footer.css">
 <link rel="stylesheet" href="/assets/css/components/_protect.css">
+<link rel="stylesheet" href="/assets/css/components/_reveal.css">
 <link rel="stylesheet" href="/assets/css/module-components/index/_hero.css">
 <link rel="stylesheet" href="/assets/css/module-components/index/_about.css">
 <link rel="stylesheet" href="/assets/css/module-components/index/_name-meaning.css">
 <link rel="stylesheet" href="/assets/css/module-components/index/_achievements.css">
 <link rel="stylesheet" href="/assets/css/module-components/index/_projects.css">
 <link rel="stylesheet" href="/assets/css/module-components/index/_links.css">
+<link rel="stylesheet" href="/assets/css/module-components/index/_motion.css">
+<link rel="stylesheet" href="/assets/css/module-components/index/_sky.css">
 <link rel="stylesheet" href="/assets/css/index.css">
 <!-- #endregion -->
 </head>
@@ -216,54 +219,62 @@
             <defs>
               <radialGradient id="cst-halo"><stop offset="0" class="h0"/><stop offset=".35" class="h1"/><stop offset="1" class="h2"/></radialGradient>
               <radialGradient id="cst-neb" cx=".5" cy=".5" r=".5"><stop offset="0" class="n0"/><stop offset="1" class="n1"/></radialGradient>
+              <clipPath id="cst-view"><rect width="615" height="856"/></clipPath>
+              <symbol id="cst-note" viewBox="-5 -17 15 21"><ellipse rx="3.7" ry="2.6" transform="rotate(-22)"/><rect x="2.3" y="-16" width="1.5" height="15.6"/><path d="M3.8-16C4.6-12 9.4-11.6 8.2-6.2C7.6-9.4 5.6-10.6 3.8-11Z"/></symbol>
             </defs>
             <ellipse class="neb" cx="397" cy="243" rx="170" ry="200" fill="url(#cst-neb)"/>
-            <!-- Tam giác mùa hè: Vega, Deneb, Altair -->
-            <path class="tri" d="M418.2 148.9L112.8 144.1 M112.8 144.1L346.2 612.9 M346.2 612.9L418.2 148.9"/>
+            <!-- Sóng âm toả ra từ đàn Lyra khi gảy, cắt gọn trong viewBox -->
+            <g class="waves" clip-path="url(#cst-view)"><circle class="wv" cx="386.0" cy="262.0" r="100"/><circle class="wv w2" cx="386.0" cy="262.0" r="100"/><circle class="wv w3" cx="386.0" cy="262.0" r="100"/></g>
+            <!-- Tam giác mùa hè: Vega, Deneb, Altair, kèm vệt sáng dẫn nét khi vẽ -->
+            <path class="tri" pathLength="1" d="M418.2 148.9L112.8 144.1L346.2 612.9Z"/>
+            <g class="run" clip-path="url(#cst-view)"><path class="tail" pathLength="1" d="M418.2 148.9L112.8 144.1L346.2 612.9Z"/><path class="head" pathLength="1" d="M418.2 148.9L112.8 144.1L346.2 612.9Z"/></g>
             <!-- Thiên Nga (Cygnus) và Thiên Ưng (Aquila) -->
             <g class="near">
-              <path class="ln" d="M112.8 144.1L168.8 204.0 M168.8 204.0L247.4 255.7 M247.4 255.7L337.0 323.5 M245.9 127.2L168.8 204.0 M168.8 204.0L109.5 295.8 M109.5 295.8L22.0 359.2 M245.9 127.2L255.0 39.2 M255.0 39.2L236.3 22.0 M354.8 578.4L346.2 612.9 M346.2 612.9L339.6 661.8 M346.2 612.9L461.9 674.5 M461.9 674.5L469.7 477.6 M469.7 477.6L480.5 453.8 M461.9 674.5L586.5 799.4 M461.9 674.5L305.1 834.2"/>
-              <circle cx="168.8" cy="204.0" r="2.0"/>
-              <circle cx="337.0" cy="323.5" r="1.3"/>
-              <circle cx="245.9" cy="127.2" r="1.5"/>
-              <circle cx="109.5" cy="295.8" r="1.8"/>
-              <circle cx="247.4" cy="255.7" r="1.1"/>
-              <circle cx="22.0" cy="359.2" r="1.3"/>
-              <circle cx="255.0" cy="39.2" r="1.1"/>
-              <circle cx="236.3" cy="22.0" r="1.1"/>
-              <circle cx="354.8" cy="578.4" r="1.6"/>
-              <circle cx="339.6" cy="661.8" r="1.1"/>
-              <circle cx="469.7" cy="477.6" r="1.4"/>
-              <circle cx="461.9" cy="674.5" r="1.1"/>
-              <circle cx="305.1" cy="834.2" r="1.3"/>
-              <circle cx="586.5" cy="799.4" r="1.1"/>
-              <circle cx="480.5" cy="453.8" r="1.1"/>
+              <path class="ln cyg" pathLength="1" d="M112.8 144.1L168.8 204.0L247.4 255.7L337.0 323.5 M245.9 127.2L168.8 204.0L109.5 295.8L22.0 359.2 M245.9 127.2L255.0 39.2L236.3 22.0"/>
+              <path class="ln aql" pathLength="1" d="M354.8 578.4L346.2 612.9L339.6 661.8 M346.2 612.9L461.9 674.5L469.7 477.6L480.5 453.8 M461.9 674.5L586.5 799.4 M461.9 674.5L305.1 834.2"/>
+              <circle cx="168.8" cy="204.0" r="2.0" style="--on:1.9s;--wd:1.07s"/>
+              <circle cx="337.0" cy="323.5" r="1.3" style="--on:2.5s;--wd:0.37s"/>
+              <circle cx="245.9" cy="127.2" r="1.5" style="--on:2.1s;--wd:0.93s"/>
+              <circle cx="109.5" cy="295.8" r="1.8" style="--on:2.3s;--wd:1.33s"/>
+              <circle cx="247.4" cy="255.7" r="1.1" style="--on:2.2s;--wd:0.66s"/>
+              <circle cx="22.0" cy="359.2" r="1.3" style="--on:2.6s;--wd:1.79s"/>
+              <circle cx="255.0" cy="39.2" r="1.1" style="--on:2.3s;--wd:1.23s"/>
+              <circle cx="236.3" cy="22.0" r="1.1" style="--on:2.4s;--wd:1.35s"/>
+              <circle cx="354.8" cy="578.4" r="1.6" style="--on:2.3s;--wd:1.51s"/>
+              <circle cx="339.6" cy="661.8" r="1.1" style="--on:2.4s;--wd:1.92s"/>
+              <circle cx="469.7" cy="477.6" r="1.4" style="--on:2.8s;--wd:1.10s"/>
+              <circle cx="461.9" cy="674.5" r="1.1" style="--on:2.6s;--wd:2.00s"/>
+              <circle cx="305.1" cy="834.2" r="1.3" style="--on:2.9s;--wd:2.75s"/>
+              <circle cx="586.5" cy="799.4" r="1.1" style="--on:3.0s;--wd:2.73s"/>
+              <circle cx="480.5" cy="453.8" r="1.1" style="--on:2.9s;--wd:1.02s"/>
             </g>
             <!-- Deneb và Altair: hai đỉnh sáng của Tam giác mùa hè -->
-            <g class="st bright" transform="translate(112.8 144.1)"><g style="--d:1.3s"><circle class="halo" r="22" fill="url(#cst-halo)"/><circle class="core" r="3.4"/></g></g>
-            <g class="st bright" transform="translate(346.2 612.9)"><g style="--d:2.7s"><circle class="halo" r="22" fill="url(#cst-halo)"/><circle class="core" r="3.4"/></g></g>
-            <!-- Chòm sao Lyra: nổi bật nhất -->
+            <g class="st bright b-deneb" transform="translate(112.8 144.1)"><g style="--d:1.3s;--on:1.25s;--wd:1.42s"><circle class="halo" r="22" fill="url(#cst-halo)"/><circle class="core" r="3.4"/></g></g>
+            <g class="st bright b-altair" transform="translate(346.2 612.9)"><g style="--d:2.7s;--on:1.45s;--wd:1.68s"><circle class="halo" r="22" fill="url(#cst-halo)"/><circle class="core" r="3.4"/></g></g>
+            <!-- Chòm sao Lyra: nổi bật nhất; hai cạnh dài là dây đàn (.str) được gảy -->
             <g class="lyra">
-              <path class="glow" d="M418.2 148.9L376.0 143.5 M376.0 143.5L395.1 192.1 M418.2 148.9L395.1 192.1 M395.1 192.1L356.7 227.9 M356.7 227.9L375.5 336.6 M375.5 336.6L412.6 302.2 M412.6 302.2L395.1 192.1"/>
-              <path class="ln" pathLength="1" d="M418.2 148.9L376.0 143.5 M376.0 143.5L395.1 192.1 M418.2 148.9L395.1 192.1 M395.1 192.1L356.7 227.9 M356.7 227.9L375.5 336.6 M375.5 336.6L412.6 302.2 M412.6 302.2L395.1 192.1"/>
-              <g class="st vega" transform="translate(418.2 148.9)"><g style="--d:0.0s"><circle class="halo" r="36" fill="url(#cst-halo)"/><path class="spark" d="M0-32L2.2-2.2 32 0 2.2 2.2 0 32-2.2 2.2-32 0-2.2-2.2Z"/><circle class="core" r="4.6"/></g></g>
-              <g class="st" transform="translate(376.0 143.5)"><g style="--d:0.6s"><circle class="halo" r="17" fill="url(#cst-halo)"/><circle class="core" r="2.8"/></g></g>
-              <g class="st" transform="translate(395.1 192.1)"><g style="--d:1.2s"><circle class="halo" r="17" fill="url(#cst-halo)"/><circle class="core" r="2.8"/></g></g>
-              <g class="st" transform="translate(356.7 227.9)"><g style="--d:1.8s"><circle class="halo" r="17" fill="url(#cst-halo)"/><circle class="core" r="2.8"/></g></g>
-              <g class="st" transform="translate(375.5 336.6)"><g style="--d:2.4s"><circle class="halo" r="17" fill="url(#cst-halo)"/><circle class="core" r="2.8"/></g></g>
-              <g class="st" transform="translate(412.6 302.2)"><g style="--d:3.0s"><circle class="halo" r="17" fill="url(#cst-halo)"/><circle class="core" r="2.8"/></g></g>
+              <path class="glow" pathLength="1" d="M418.2 148.9L376.0 143.5L395.1 192.1L418.2 148.9 M395.1 192.1L356.7 227.9"/><path class="glow str" d="M356.7 227.9L375.5 336.6"/><path class="glow str" d="M395.1 192.1L412.6 302.2"/><path class="glow base" pathLength="1" d="M375.5 336.6L412.6 302.2"/>
+              <path class="ln" pathLength="1" d="M418.2 148.9L376.0 143.5L395.1 192.1L418.2 148.9 M395.1 192.1L356.7 227.9"/><path class="ln str" pathLength="1" d="M356.7 227.9L375.5 336.6"/><path class="ln str" pathLength="1" d="M395.1 192.1L412.6 302.2"/><path class="ln base" pathLength="1" d="M375.5 336.6L412.6 302.2"/>
+              <g class="st vega" transform="translate(418.2 148.9)"><g style="--d:0.0s;--on:0.2s;--wd:0.56s"><circle class="halo" r="36" fill="url(#cst-halo)"/><path class="spark" d="M0-32L2.2-2.2 32 0 2.2 2.2 0 32-2.2 2.2-32 0-2.2-2.2Z"/><circle class="core" r="4.6"/></g></g>
+              <g class="st" transform="translate(376.0 143.5)"><g style="--d:0.6s;--on:0.55s;--wd:0.57s"><circle class="halo" r="17" fill="url(#cst-halo)"/><circle class="core" r="2.8"/></g></g>
+              <g class="st" transform="translate(395.1 192.1)"><g style="--d:1.2s;--on:0.69s;--wd:0.34s"><circle class="halo" r="17" fill="url(#cst-halo)"/><circle class="core" r="2.8"/></g></g>
+              <g class="st" transform="translate(356.7 227.9)"><g style="--d:1.8s;--on:0.83s;--wd:0.21s"><circle class="halo" r="17" fill="url(#cst-halo)"/><circle class="core" r="2.8"/></g></g>
+              <g class="st" transform="translate(375.5 336.6)"><g style="--d:2.4s;--on:0.97s;--wd:0.36s"><circle class="halo" r="17" fill="url(#cst-halo)"/><circle class="core" r="2.8"/></g></g>
+              <g class="st" transform="translate(412.6 302.2)"><g style="--d:3.0s;--on:1.11s;--wd:0.23s"><circle class="halo" r="17" fill="url(#cst-halo)"/><circle class="core" r="2.8"/></g></g>
+              <g class="notes"><use class="note" href="#cst-note" x="326" y="238" width="20" height="31" style="--nd:0s;--nx:-16px"/><use class="note" href="#cst-note" x="420" y="200" width="20" height="31" style="--nd:0.3s;--nx:18px"/><use class="note" href="#cst-note" x="340" y="318" width="20" height="31" style="--nd:0.6s;--nx:-12px"/><use class="note" href="#cst-note" x="424" y="262" width="20" height="31" style="--nd:0.9s;--nx:14px"/><use class="note" href="#cst-note" x="370" y="170" width="20" height="31" style="--nd:1.2s;--nx:-6px"/></g>
+              <rect class="harp" x="330" y="120" width="110" height="240" rx="30"/>
             </g>
             <!-- Nhãn -->
             <g class="lbl">
-              <text class="star" x="418.2" y="122.9" text-anchor="middle">Vega</text>
-              <text class="star" x="112.8" y="122.1" text-anchor="middle">Deneb</text>
-              <text class="star" x="330.2" y="600.9" text-anchor="end">Altair</text>
+              <text class="star s-vega" x="418.2" y="122.9" text-anchor="middle">Vega</text>
+              <text class="star s-deneb" x="112.8" y="122.1" text-anchor="middle">Deneb</text>
+              <text class="star s-altair" x="330.2" y="600.9" text-anchor="end">Altair</text>
               <text class="nm" x="442.6" y="306.2">LYRA</text>
               <text class="nm-s" x="444.6" y="328.2">The Lyre</text>
-              <text class="cn" x="115.5" y="325.8" text-anchor="middle">Cygnus</text>
-              <text class="cn-s" x="115.5" y="342.8" text-anchor="middle">The Swan</text>
-              <text class="cn" x="533.9" y="622.5" text-anchor="middle">Aquila</text>
-              <text class="cn-s" x="533.9" y="639.5" text-anchor="middle">The Eagle</text>
+              <text class="cn c-cyg" x="115.5" y="325.8" text-anchor="middle">Cygnus</text>
+              <text class="cn-s c-cyg" x="115.5" y="342.8" text-anchor="middle">The Swan</text>
+              <text class="cn c-aql" x="533.9" y="622.5" text-anchor="middle">Aquila</text>
+              <text class="cn-s c-aql" x="533.9" y="639.5" text-anchor="middle">The Eagle</text>
             </g>
           </svg>
         </div>
@@ -275,10 +286,10 @@
 
   <!-- #region [About] -->
   <section class="sec" id="about" aria-labelledby="about-t">
-    <div class="sec-h"><span class="eyebrow"><i class="fa-solid fa-user-astronaut" aria-hidden="true"></i>About me</span>
+    <div class="sec-h" data-rv><span class="eyebrow"><i class="fa-solid fa-user-astronaut" aria-hidden="true"></i>About me</span>
       <h2 id="about-t">Who is Lyra Everlyn?</h2></div>
     <div class="about">
-      <aside class="card facts">
+      <aside class="card facts" data-rv>
         <div class="pf">
           <div class="avatar protect"><canvas class="face" data-protected data-src="/assets/img/protected/avatar.bin" width="155" height="149" role="img" aria-label="Lyra Everlyn avatar"></canvas><img class="frame" src="/assets/img/avatar-frame.webp" alt="" width="480" height="526"></div>
           <span class="hello"><i class="fa-solid fa-hand-sparkles" aria-hidden="true"></i>Hi, I'm</span>
@@ -292,7 +303,7 @@
           <a class="btn btn-lav" href="#achievements"><span class="ic"><i class="fa-solid fa-trophy" aria-hidden="true"></i></span>Achievements</a>
         </div>
       </aside>
-      <article class="card intro">
+      <article class="card intro" data-rv>
         <p>Hi! I'm <strong>Lyra Everlyn</strong>, a developer and <strong>Mini World</strong> map creator from Vietnam.</p>
         <p>I'm one of the creators of <strong>MockviewAI</strong>, an AI voice interview practice app for IT jobs.</p>
         <p>In Mini World, I build my own maps, and I love exploring maps made by other players. As a Mini World Connoisseur, I play them, write reviews, and recommend the best ones to the game's library so more people can find them.</p>
@@ -304,18 +315,18 @@
 
   <!-- #region [Name] -->
   <section class="sec" id="name" aria-labelledby="name-t">
-    <div class="sec-h"><span class="eyebrow"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>The name</span>
+    <div class="sec-h" data-rv><span class="eyebrow"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>The name</span>
       <h2 id="name-t">The meaning behind the name</h2>
       <p>Where a star meets eternity.</p></div>
     <div class="meaning">
-      <article class="mrow">
+      <article class="mrow" data-rv>
         <div class="fig"><img src="/assets/img/name/lyra-constellation.webp" alt="Glowing Lyra constellation" width="480" height="480" loading="lazy"></div>
         <div class="txt">
           <h3><i class="fa-solid fa-star" style="color:var(--sky)" aria-hidden="true"></i>Lyra <span class="pill" style="background:var(--sky-s);color:var(--sky-t)">The star</span></h3>
           <p>The constellation of the Lyre, the harp of Orpheus set among the stars and home to Vega, one of the brightest stars in the night sky. It stands for music, light, and stories told across generations.</p>
         </div>
       </article>
-      <article class="mrow rev">
+      <article class="mrow rev" data-rv>
         <div class="fig"><img src="/assets/img/name/everlyn-infinity.webp" alt="Glowing infinity sign with a heart" width="760" height="359" loading="lazy"></div>
         <div class="txt">
           <h3><i class="fa-solid fa-infinity" style="color:var(--lav)" aria-hidden="true"></i>Everlyn <span class="pill" style="background:var(--lav-s);color:var(--lav-t)">Forever</span></h3>
@@ -323,27 +334,27 @@
         </div>
       </article>
       <figure class="eq">
-        <div class="t"><img src="/assets/img/name/lyra-constellation.webp" alt="" width="480" height="480" loading="lazy"><b>Lyra</b><small>The star</small></div>
-        <span class="op" aria-hidden="true">+</span>
-        <div class="t"><img src="/assets/img/name/everlyn-infinity.webp" alt="" width="760" height="359" loading="lazy"><b>Everlyn</b><small>Forever</small></div>
-        <span class="op op-eq" aria-hidden="true">=</span>
-        <figcaption class="res"><span class="nm">Lyra Eve<span class="r">r</span>lyn</span><span class="tg">A song of the stars that never fades.</span></figcaption>
+        <div class="t" data-rv><img src="/assets/img/name/lyra-constellation.webp" alt="" width="480" height="480" loading="lazy"><b>Lyra</b><small>The star</small></div>
+        <span class="op" aria-hidden="true" data-rv>+</span>
+        <div class="t" data-rv><img src="/assets/img/name/everlyn-infinity.webp" alt="" width="760" height="359" loading="lazy"><b>Everlyn</b><small>Forever</small></div>
+        <span class="op op-eq" aria-hidden="true" data-rv>=</span>
+        <figcaption class="res" data-rv><span class="nm">Lyra Eve<span class="r">r</span>lyn</span><span class="tg">A song of the stars that never fades.</span></figcaption>
       </figure>
-      <article class="card together">
+      <article class="card together" data-rv>
         <i class="fa-solid fa-music" aria-hidden="true"></i>
         <p>Together, the name becomes a melody of the stars that never fades. It begins with “Ly” and ends with “lyn”, closing a perfect circle, like the stars that turn across the sky and always return to where they belong.</p>
       </article>
     </div>
-    <p class="note"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i><span>It's <strong>Everlyn</strong>, with an r, not Evelyn. That one letter makes all the difference.</span></p>
+    <p class="note" data-rv><i class="fa-solid fa-lightbulb" aria-hidden="true"></i><span>It's <strong>Everlyn</strong>, with an r, not Evelyn. That one letter makes all the difference.</span></p>
   </section>
   <!-- #endregion -->
 
   <!-- #region [Achievements] -->
   <section class="sec" id="achievements" aria-labelledby="ach-t">
-    <div class="sec-h"><span class="eyebrow"><i class="fa-solid fa-trophy" aria-hidden="true"></i>Achievements</span>
+    <div class="sec-h" data-rv><span class="eyebrow"><i class="fa-solid fa-trophy" aria-hidden="true"></i>Achievements</span>
       <h2 id="ach-t">Mini World achievements</h2></div>
     <div class="awards">
-      <article class="award gold" data-tilt>
+      <article class="award gold" data-tilt data-rv>
         <i class="sp" aria-hidden="true">✦</i>
         <i class="sp" aria-hidden="true">✦</i>
         <i class="sp" aria-hidden="true">✦</i>
@@ -361,7 +372,7 @@
           </div>
         </div>
       </article>
-      <article class="award lav" data-tilt>
+      <article class="award lav" data-tilt data-rv>
         <i class="sp" aria-hidden="true">✦</i>
         <i class="sp" aria-hidden="true">✦</i>
         <i class="sp" aria-hidden="true">✦</i>
@@ -379,7 +390,7 @@
           </div>
         </div>
       </article>
-      <article class="exhibit">
+      <article class="exhibit" data-rv>
         <div class="wall">
           <span class="lamp" aria-hidden="true"></span>
           <span class="beam" aria-hidden="true"></span>
@@ -405,9 +416,9 @@
 
   <!-- #region [Projects] -->
   <section class="sec" id="projects" aria-labelledby="proj-t">
-    <div class="sec-h"><span class="eyebrow"><i class="fa-solid fa-rocket" aria-hidden="true"></i>Projects</span>
+    <div class="sec-h" data-rv><span class="eyebrow"><i class="fa-solid fa-rocket" aria-hidden="true"></i>Projects</span>
       <h2 id="proj-t">Projects by Lyra Everlyn</h2></div>
-    <article class="card proj">
+    <article class="card proj" data-rv>
       <span class="appicon protect"><canvas class="icon" data-protected data-src="/assets/img/protected/mockviewai-icon.bin" width="88" height="89" role="img" aria-label="MockviewAI app icon"></canvas></span>
       <div>
         <span class="lab" style="background:var(--sky-s);color:var(--sky-t)"><i class="fa-solid fa-code" aria-hidden="true"></i>C# · AI</span>
@@ -428,18 +439,18 @@
 
   <!-- #region [Links] -->
   <section class="sec" id="find-me" aria-labelledby="find-t">
-    <div class="sec-h"><span class="eyebrow"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i>Find me</span>
+    <div class="sec-h" data-rv><span class="eyebrow"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i>Find me</span>
       <h2 id="find-t">Find Lyra Everlyn online</h2></div>
     <div class="findme">
       <!-- #region [Thumbnail] Ảnh bìa Lyra Everlyn, mã hóa và vẽ trên canvas -->
-      <figure class="thumb protect"><canvas data-protected data-src="/assets/img/protected/thumb.bin" width="600" height="357" role="img" aria-label="Lyra Everlyn dancing in a flower meadow under the Lyra constellation"></canvas></figure>
+      <figure class="thumb protect" data-rv><canvas data-protected data-src="/assets/img/protected/thumb.bin" width="600" height="357" role="img" aria-label="Lyra Everlyn dancing in a flower meadow under the Lyra constellation"></canvas></figure>
       <!-- #endregion -->
       <div class="links">
-        <a class="card lk" href="https://github.com/LyraEverlyn" target="_blank" rel="noopener me"><span class="lo" style="background:#24292F"><i class="fa-brands fa-github" aria-hidden="true"></i></span><div><b>GitHub</b><span>@LyraEverlyn</span></div></a>
-        <a class="card lk" href="https://www.facebook.com/lyraeverlyn" target="_blank" rel="noopener me"><span class="lo" style="background:#1877F2"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></span><div><b>Facebook</b><span>lyraeverlyn</span></div></a>
-        <a class="card lk" href="https://www.instagram.com/lyraeverlyn/" target="_blank" rel="noopener me"><span class="lo" style="background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span><div><b>Instagram</b><span>@lyraeverlyn</span></div></a>
-        <a class="card lk" href="https://www.tiktok.com/@lyraeverlyn" target="_blank" rel="noopener me"><span class="lo" style="background:#111"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></span><div><b>TikTok</b><span>@lyraeverlyn</span></div></a>
-        <a class="card lk wide" href="mailto:lyraeverlyn@protonmail.com"><span class="lo" style="background:#6D4AFF"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span><div><b>Email</b><span>lyraeverlyn@protonmail.com</span></div></a>
+        <a class="card lk" href="https://github.com/LyraEverlyn" target="_blank" rel="noopener me" data-rv><span class="lo" style="background:#24292F"><i class="fa-brands fa-github" aria-hidden="true"></i></span><div><b>GitHub</b><span>@LyraEverlyn</span></div></a>
+        <a class="card lk" href="https://www.facebook.com/lyraeverlyn" target="_blank" rel="noopener me" data-rv><span class="lo" style="background:#1877F2"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></span><div><b>Facebook</b><span>lyraeverlyn</span></div></a>
+        <a class="card lk" href="https://www.instagram.com/lyraeverlyn/" target="_blank" rel="noopener me" data-rv><span class="lo" style="background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span><div><b>Instagram</b><span>@lyraeverlyn</span></div></a>
+        <a class="card lk" href="https://www.tiktok.com/@lyraeverlyn" target="_blank" rel="noopener me" data-rv><span class="lo" style="background:#111"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></span><div><b>TikTok</b><span>@lyraeverlyn</span></div></a>
+        <a class="card lk wide" href="mailto:lyraeverlyn@protonmail.com" data-rv><span class="lo" style="background:#6D4AFF"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span><div><b>Email</b><span>lyraeverlyn@protonmail.com</span></div></a>
       </div>
     </div>
   </section>
@@ -455,7 +466,7 @@
   </div>
   <!-- #endregion -->
   <a class="totop" href="#top" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z"/></svg><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
-  <div class="foot-in">
+  <div class="foot-in" data-rv>
     <p class="motto"><img src="/assets/img/favicon.png" alt="" width="64" height="64">Like the stars of Lyra, always shining.</p>
     <nav class="foot-soc" aria-label="Lyra Everlyn on social media">
       <a href="https://github.com/LyraEverlyn" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
@@ -472,6 +483,8 @@
 <!-- #region [Scripts] -->
 <script src="/assets/js/index.js" defer></script>
 <script src="/assets/js/_protect.js" defer></script>
+<script src="/assets/js/_reveal.js" defer></script>
+<script src="/assets/js/_sky.js" defer></script>
 <!-- #endregion -->
 </body>
 </html>
