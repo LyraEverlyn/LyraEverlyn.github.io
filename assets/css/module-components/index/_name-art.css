@@ -1,0 +1,12 @@
+/**
+ * <summary>
+ * [NameArt] Kích thước các canvas vẽ bằng thuật toán (chòm sao Lyra, vô cực Everlyn) trong phần ý nghĩa cái tên.
+ * Canvas lấp khung, hình được JS căn giữa và giữ đúng tỉ lệ nên không bị méo.
+ * </summary>
+ */
+
+/* #region [NameArt] */
+.mrow .fig canvas{display:block;width:100%;height:100%}
+.eq .t canvas{display:block;width:100%;height:110px}
+@media (max-width:900px){.eq .t canvas{height:80px}}
+/* #endregion */
