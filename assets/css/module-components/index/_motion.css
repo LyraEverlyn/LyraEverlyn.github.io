@@ -52,7 +52,6 @@
 
 /* #region [Links] Ảnh bìa mở màn từ trái sang, thẻ liên kết trượt vào lần lượt, icon nhún khi hover */
 .thumb{--mo-anim:moWipe;--mo-dur:1.3s}
-.mo .thumb[data-rv]:not(.in){opacity:1;clip-path:inset(0 100% 0 0 round 22px)}
 .links>.lk{--mo-anim:moRight;--mo-dur:.7s;--mo-step:.12s}
 .lk:hover .lo i{animation:moBounce .6s ease}
 /* #endregion */

@@ -19,13 +19,27 @@
     el.style.setProperty('--i', i % 6);
   });
   document.documentElement.classList.add('mo');
+  /** <summary>Chạy hiệu ứng cho một khối rồi trả nó về trạng thái thường.</summary> */
+  var show = function(el){
+    io.unobserve(el); el.classList.add('in');
+    setTimeout(function(){ el.removeAttribute('data-rv'); el.classList.remove('in'); el.style.removeProperty('--i'); }, 3200);
+  };
+  /**
+   * <summary>
+   * Khối vào màn hình thì hiện. Khối đã bị nhảy qua (nằm phía trên màn hình) cũng hiện luôn,
+   * để cuộn ngược lên không gặp chỗ trống.
+   * </summary>
+   */
   var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if (!e.isIntersecting) return;
-      var el = e.target; io.unobserve(el); el.classList.add('in');
-      setTimeout(function(){ el.removeAttribute('data-rv'); el.classList.remove('in'); el.style.removeProperty('--i'); }, 3200);
-    });
-  }, { rootMargin: '0px 0px -12% 0px', threshold: .08 });
+    entries.forEach(function(e){ if (e.isIntersecting || e.boundingClientRect.bottom < 0) show(e.target); });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: .05 });
   els.forEach(function(el){ io.observe(el); });
+  /** <summary>Cuộn tới cuối trang thì hiện nốt các khối còn lại (khối sát đáy có thể không bao giờ chạm vùng quan sát).</summary> */
+  var atEnd = function(){
+    if (window.innerHeight + window.scrollY < document.documentElement.scrollHeight - 4) return;
+    els.forEach(function(el){ if (el.hasAttribute('data-rv') && !el.classList.contains('in')) show(el); });
+    window.removeEventListener('scroll', atEnd);
+  };
+  window.addEventListener('scroll', atEnd, { passive: true });
   //#endregion
 })();
