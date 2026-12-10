@@ -1,26 +1,22 @@
 /**
  * <summary>
- * [Protect] Bảo vệ ảnh của Lyra Everlyn (avatar, ảnh bìa), dùng kèm index.html.
- * - Ảnh lưu dạng mã hóa AES-GCM (assets/img/protected/*.bin), chỉ giải mã trong
- *   bộ nhớ và vẽ lên canvas kèm watermark, nên không có link ảnh để tải.
+ * [Protect] Bảo vệ ảnh của Lyra Everlyn (avatar, ảnh bìa, icon), dùng kèm index.html.
+ * - Nhận ảnh từ _protect-vault.js dưới dạng các mảnh WebP đã xáo trộn, ghép lại đúng vị trí
+ *   trên canvas ẩn, rồi vẽ kiểu cover lên canvas trên trang. Trình duyệt không có khóa ảnh gốc
+ *   và không có link ảnh để tải.
+ * - Đóng dấu nổi + dấu ẩn theo lượt xem bằng _protect-mark.js.
  * - Chặn chuột phải, kéo, giữ lâu, phím lưu/in trên vùng ảnh và hiện cảnh báo.
  * - Làm mờ ảnh khi trang bị ẩn hoặc mất focus.
- * - Khóa giải mã không nằm trong mã nguồn: lấy từ Cloudflare Worker qua 2 bước
- *   (kiểu AntiForgeryToken, không cookie): xin token ký HMAC sống ~60 giây, rồi đổi
- *   token + trang + tên ảnh lấy khóa. Mỗi token chỉ dùng được 1 lần.
- * - Tự hủy khi _devtools-guard.js báo DevTools mở: hủy request, xóa canvas, bỏ khóa.
- *   Nếu DevTools mở từ trước thì không xin token, không lấy khóa, không giải mã.
- * Giới hạn: khóa vẫn phải gửi xuống trình duyệt; không trang web nào chặn được
- * chụp hay quay màn hình. Đây là lớp răn đe, không phải DRM.
+ * - Tự hủy khi _devtools-guard.js báo DevTools mở: hủy request, xóa canvas, bỏ dữ liệu.
+ *   Nếu DevTools mở từ trước thì không xin token, không tải gì cả.
+ * Thứ tự nạp: _devtools-guard.js → _protect-vault.js → _protect-mark.js → _protect.js.
+ * Giới hạn: không trang web nào chặn được chụp hay quay màn hình. Đây là lớp răn đe, không phải DRM.
  * © Lyra Everlyn. Code theo giấy phép MIT; ảnh bảo lưu mọi quyền.
  * </summary>
  */
 (function(){
   'use strict';
   //#region [Config]
-  /** <summary>Cloudflare Worker: POST /token cấp token, POST /key đổi token lấy khóa AES-256 (JSON {k: base64}).</summary> */
-  var API = 'https://image.lyraeverlyn.workers.dev';
-  var WATERMARK = '© Lyra Everlyn';
   var b = document.body, root = document.documentElement, vi = root.lang === 'vi';
   var MSG = vi
     ? 'Hình ảnh của Lyra Everlyn được bảo vệ bản quyền. Vui lòng không sao chép.'
@@ -32,7 +28,6 @@
   /** <summary>Hủy mọi request đang chạy khi tự hủy.</summary> */
   var abort = window.AbortController ? new AbortController() : null;
   var destroyed = false;
-
   //#endregion
 
   //#region [Toast]
@@ -56,117 +51,72 @@
 
   //#endregion
 
-  //#region [Key]
-  /** <summary>Chuyển chuỗi base64 thành mảng byte.</summary> */
-  function b64(s){ var r = atob(s), u = new Uint8Array(r.length); for(var i=0;i<r.length;i++) u[i]=r.charCodeAt(i); return u; }
+  //#region [Load]
   /** <summary>Đã phát hiện DevTools (ngay lúc nạp hoặc sau đó) thì dừng mọi bước.</summary> */
   function blocked(){ return destroyed || root.hasAttribute('data-devtools'); }
+  /** <summary>Tên ảnh từ data-src, ví dụ "/assets/img/protected/thumb.bin" → "thumb".</summary> */
+  function nameOf(cv){ return (cv.getAttribute('data-src') || '').split('/').pop().replace(/\.bin$/, ''); }
+
   /**
-   * <summary>Gửi JSON tới Worker. Dùng Content-Type text/plain để là "simple request",
-   * không phát sinh request OPTIONS; không cookie, không cache.</summary>
-   * <param name="path">/token hoặc /key.</param>
-   * <param name="body">Dữ liệu gửi đi.</param>
-   * <returns>Promise JSON trả về; lỗi nếu bị chặn hoặc Worker từ chối.</returns>
+   * <summary>Ghép các mảnh về đúng vị trí trên một canvas ẩn đúng kích thước ảnh gốc
+   * (toạ độ nguyên, không co giãn, nên không lộ đường nối).</summary>
+   * <param name="im">{ w, h, c, r, tiles: [{ at, blob }] } từ LyraVault.</param>
+   * <returns>Promise canvas ẩn chứa ảnh hoàn chỉnh.</returns>
    */
-  function post(path, body){
-    if (blocked()) return Promise.reject(new Error('blocked'));
-    return fetch(API + path, {
-      method: 'POST', cache: 'no-store', credentials: 'omit', referrerPolicy: 'strict-origin',
-      headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body),
-      signal: abort ? abort.signal : undefined
-    }).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); });
-  }
-  /**
-   * <summary>Bước 1 xin token cho trang này; bước 2 đổi token + trang + tên ảnh lấy khóa,
-   * nhập vào WebCrypto (không cho xuất ra). Mỗi lần tải trang chỉ xin 1 token.</summary>
-   * <returns>Promise CryptoKey dùng chung cho mọi ảnh trên trang.</returns>
-   */
-  function loadKey(){
-    if (!(window.crypto && crypto.subtle)) return Promise.reject(new Error('WebCrypto unavailable'));
-    var page = location.pathname.indexOf('/vi/') === 0 ? '/vi/' : '/';
-    var imgs = canvases.map(function(cv){ return (cv.getAttribute('data-src') || '').split('/').pop().replace(/\.bin$/, ''); });
-    return post('/token', { p: page })
-      .then(function(j){ return post('/key', { t: j.t, p: page, i: imgs }); })
-      .then(function(j){
-        var raw = b64(j.k); j.k = '';
-        if (blocked()) { raw.fill(0); throw new Error('blocked'); }
-        return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt'])
-          .then(function(key){ raw.fill(0); return key; });
+  function assemble(im){
+    var tw = Math.ceil(im.w / im.c), th = Math.ceil(im.h / im.r);
+    var off = document.createElement('canvas'); off.width = im.w; off.height = im.h;
+    var ctx = off.getContext('2d');
+    return Promise.all(im.tiles.map(function(t){
+      return createImageBitmap(t.blob).then(function(bmp){
+        if (!blocked()) ctx.drawImage(bmp, (t.at % im.c) * tw, Math.floor(t.at / im.c) * th);
+        if (bmp.close) bmp.close();
       });
+    })).then(function(){ im.tiles.length = 0; return off; });
   }
-  var keyP = canvases.length && !blocked() ? loadKey() : null;
-  if (keyP) keyP.catch(function(){});
-  var pending = canvases.length;
-  /** <summary>Vẽ xong (hoặc lỗi) hết ảnh thì bỏ khóa khỏi bộ nhớ, không cần nữa.</summary> */
-  function done(){ if (--pending <= 0) keyP = null; }
 
-  //#endregion
-
-  //#region [Decrypt]
   /**
-   * <summary>Vẽ watermark "© Lyra Everlyn" ở góc và chéo giữa ảnh lớn.</summary>
-   * <param name="ctx">Context 2D của canvas.</param>
-   * <param name="w">Chiều rộng canvas (px).</param>
-   * <param name="h">Chiều cao canvas (px).</param>
-   * <param name="scale">Tỉ lệ điểm ảnh của màn hình.</param>
+   * <summary>Vẽ ảnh đã ghép kiểu cover lên canvas trên trang, đóng dấu nổi và dấu ẩn.</summary>
+   * <param name="cv">Canvas trên trang (data-protected).</param>
+   * <param name="src">Canvas ẩn chứa ảnh hoàn chỉnh.</param>
+   * <param name="view">Mã lượt xem.</param>
    */
-  function drawWatermark(ctx, w, h, scale){
-    var fs = Math.max(9, Math.round(Math.min(w, h) / 14));
-    ctx.save();
-    ctx.font = '700 ' + fs + 'px "Lora", Georgia, serif';
-    ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
-    ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 3 * scale;
-    ctx.fillStyle = 'rgba(255,255,255,.72)';
-    ctx.fillText(WATERMARK, w - fs * .6, h - fs * .4);
-    if (w > 400) { /* faint diagonal mark across larger images */
-      ctx.translate(w / 2, h / 2); ctx.rotate(-Math.PI / 9);
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.font = '800 ' + (fs * 2.2) + 'px "Lora", Georgia, serif';
-      ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(255,255,255,.16)';
-      ctx.fillText(WATERMARK, 0, 0);
+  function paint(cv, src, view){
+    var w = +cv.getAttribute('width'), h = +cv.getAttribute('height');
+    var s = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(w * s); cv.height = Math.round(h * s);
+    var ctx = cv.getContext('2d');
+    var r = Math.max(cv.width / src.width, cv.height / src.height);
+    var dw = src.width * r, dh = src.height * r;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(src, (cv.width - dw) / 2, (cv.height - dh) / 2, dw, dh);
+    src.width = src.height = 1; /* bỏ ảnh ẩn khỏi bộ nhớ */
+    window.LyraMark.visible(ctx, cv.width, cv.height, s);
+    window.LyraMark.hidden(ctx, cv.width, cv.height, view);
+    cv.classList.add('ready');
+  }
+
+  /** <summary>Lấy gói ảnh (1 token, 1 request) rồi ghép và vẽ từng canvas.</summary> */
+  function start(){
+    if (!canvases.length || blocked() || !window.LyraVault || !window.LyraMark) {
+      canvases.forEach(function(cv){ cv.classList.add('failed'); });
+      return;
     }
-    ctx.restore();
+    var page = location.pathname.indexOf('/vi/') === 0 ? '/vi/' : '/';
+    window.LyraVault.load(page, canvases.map(nameOf), abort ? abort.signal : undefined)
+      .then(function(pack){
+        canvases.forEach(function(cv){
+          var im = pack.images[nameOf(cv)];
+          if (!im || blocked()) { cv.classList.add('failed'); return; }
+          assemble(im)
+            .then(function(src){ if (blocked()) throw new Error('blocked'); paint(cv, src, pack.view); })
+            .catch(function(){ cv.classList.add('failed'); });
+        });
+        pack.images = null;
+      })
+      .catch(function(){ canvases.forEach(function(cv){ cv.classList.add('failed'); }); });
   }
-
-  /**
-   * <summary>Tải file .bin, giải mã, vẽ ảnh kiểu cover lên canvas rồi thêm watermark.</summary>
-   * <param name="cv">Canvas có data-protected và data-src.</param>
-   */
-  function render(cv){
-    var src = cv.getAttribute('data-src');
-    if (!keyP || !src) { done(); return; }
-    var opt = abort ? { signal: abort.signal } : {};
-    Promise.all([keyP, fetch(src, opt).then(function(r){ if(!r.ok) throw new Error(r.status); return r.arrayBuffer(); })])
-      .then(function(res){
-        if (blocked()) throw new Error('blocked');
-        var buf = new Uint8Array(res[1]);
-        return crypto.subtle.decrypt({name:'AES-GCM', iv: buf.slice(0,12)}, res[0], buf.slice(12));
-      })
-      .then(function(plain){
-        var blob = new Blob([plain], {type:'image/webp'});
-        new Uint8Array(plain).fill(0); /* xóa dữ liệu đã giải mã khỏi bộ nhớ */
-        if (blocked()) throw new Error('blocked');
-        return createImageBitmap(blob);
-      })
-      .then(function(img){
-        if (blocked()) { if (img.close) img.close(); throw new Error('blocked'); }
-        var w = +cv.getAttribute('width'), h = +cv.getAttribute('height');
-        var s = Math.min(2, window.devicePixelRatio || 1);
-        cv.width = Math.round(w * s); cv.height = Math.round(h * s);
-        var ctx = cv.getContext('2d');
-        /* cover-fit */
-        var r = Math.max(cv.width / img.width, cv.height / img.height);
-        var dw = img.width * r, dh = img.height * r;
-        ctx.drawImage(img, (cv.width - dw) / 2, (cv.height - dh) / 2, dw, dh);
-        if (img.close) img.close();
-        drawWatermark(ctx, cv.width, cv.height, s);
-        cv.classList.add('ready');
-      })
-      .catch(function(){ cv.classList.add('failed'); })
-      .then(done);
-  }
-  canvases.forEach(render);
-
+  start();
   //#endregion
 
   //#region [Guard]
@@ -210,14 +160,13 @@
 
   //#region [SelfDestruct]
   /**
-   * <summary>Tự hủy khi phát hiện DevTools: hủy request đang chạy, bỏ khóa, xóa sạch điểm ảnh
+   * <summary>Tự hủy khi phát hiện DevTools: hủy request đang chạy, bỏ dữ liệu ảnh, xóa sạch điểm ảnh
    * trên mọi canvas và không vẽ lại cho đến khi tải lại trang.</summary>
    */
   function selfDestruct(){
     if (destroyed) return;
     destroyed = true;
     if (abort) abort.abort();
-    keyP = null;
     canvases.forEach(function(cv){
       cv.width = 1; cv.height = 1; /* xóa điểm ảnh, giải phóng bộ nhớ; CSS giữ nguyên khung */
       cv.removeAttribute('data-src');
