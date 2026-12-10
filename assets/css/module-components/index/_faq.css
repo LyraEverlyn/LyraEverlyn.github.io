@@ -1,0 +1,19 @@
+/**
+ * <summary>
+ * [FAQ] Hỏi đáp về Lyra Everlyn: mỗi câu là một thẻ bấm mở (details/summary), hai cột trên desktop, một cột trên điện thoại.
+ * </summary>
+ */
+
+/* #region [FAQ] */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.qa{padding:0;overflow:hidden}
+.qa summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;cursor:pointer;list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:focus-visible{outline:2px solid var(--lav);outline-offset:-4px;border-radius:18px}
+.qa h3{margin:0;font-size:17px;font-weight:600;line-height:1.35}
+.qa summary i{color:var(--lav);font-size:14px;flex-shrink:0;transition:transform .2s}
+.qa[open] summary i{transform:rotate(180deg)}
+.qa p{margin:0;padding:0 20px 18px;color:var(--muted);font-size:15px;line-height:1.65}
+@media (max-width:900px){.faq{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.qa summary i{transition:none}}
+/* #endregion */
